@@ -1,0 +1,12 @@
+# Never publish: signing keys, APKs and everything unpacked from them
+*.jks
+*.keystore
+lineage
+*.apk
+*.idsig
+*.dex
+*.jar
+/orig/
+/mod/
+/cls/
+.DS_Store

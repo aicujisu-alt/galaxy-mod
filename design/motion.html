@@ -1,0 +1,33 @@
+<section id="basicPane" aria-label="모션">
+ <div class="card stage">
+  <button id="previewPair" aria-label="기본 동작과 선택한 스타일 비교 일시정지" onclick="toggleDemo()"></button>
+  <div class="player">
+   <button id="playback" onclick="toggleDemo()" aria-label="움직임 비교 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playGlyph" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span id="playLabel" hidden>일시정지</span></button>
+   <span id="phase">앱 실행과 홈 복귀 예시</span><i id="progress" hidden></i><span id="tempo" hidden></span>
+   <button id="speed" aria-label="미리보기 절반 속도로 재생" onclick="toggleSpeed()" aria-pressed="false">느리게 보기</button>
+  </div>
+ </div>
+ <div class="stack">
+  <div class="card">
+   <div id="styles" role="group" aria-label="모션 스타일 선택"></div>
+   <div id="styleInfo" aria-live="polite"><h2 id="styleSummary"></h2><p id="styleText"></p></div>
+   <dl id="measurements"><div><dt>앱 실행</dt><dd id="openTime"></dd></div><div><dt>홈 복귀</dt><dd id="closeTime"></dd></div></dl>
+  </div>
+  <div class="card">
+   <button class="item" id="more" aria-expanded="false" aria-controls="detailPane" onclick="showDetail($('detailPane').hidden)"><span><b>세부 조절</b><small id="moreText"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+   <div id="detailPane" hidden>
+    <div id="controls"></div>
+    <div class="sameAll"><button onclick="setAll(1)">모두 1배</button><button onclick="setAll(.5)">모두 0.5배</button></div>
+    <div id="homeFine">
+     <button class="item" id="launchStart" onclick="startHome(true)"><span><b>앱 실행 세부값</b><small>홈업 · 6개</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+     <button class="item" id="huStart" onclick="startHome(false)"><span><b>홈 복귀 세부값</b><small>홈업 · 10개</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="card">
+   <button class="item" id="requirements" onclick="showIntro()"><span><b id="readyTitle">홈업 연동</b><small id="readyText">상태 확인 중</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="item" id="restoreCenter" onclick="recover()"><span><b>백업 및 복원</b><small id="backup"></small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="item" onclick="Motion.info()"><span><b>앱 정보</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</section>

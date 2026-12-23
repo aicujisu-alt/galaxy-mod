@@ -1,0 +1,22 @@
+<section id="devicePane" aria-label="기기 설정" hidden>
+ <div id="devAccess" class="card" hidden><span>스위치를 쓰려면 이 폰에서 권한을 한 번 연결하세요.</span><button onclick="Motion.setup()">연결하기</button></div>
+ <div class="group">디버깅</div>
+ <div class="card">
+  <div class="devRow" id="rowUsb"></div>
+  <div class="devRow" id="rowWireless"></div>
+  <button class="item" id="allOff" onclick="deviceSet('all:off')"><span><b>디버깅 모두 끄기</b><small>USB와 무선을 한 번에 꺼요.</small></span></button>
+  <button class="item" id="addTile" onclick="Motion.device('tile')"><span><b>빠른 설정에 추가</b><small>알림창에서 USB 디버깅을 바로 켜고 꺼요.</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+ </div>
+ <div id="cameraCard">
+  <div class="group"><span>카메라</span><b id="shutterState" role="status"></b></div>
+  <div class="card">
+   <div class="devRow" id="rowShutter"></div>
+   <button class="item" id="openCamera" onclick="Motion.device('camera')"><span><b>카메라 열어 확인하기</b></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <div class="devRow" id="rowCamsung">
+    <button class="item devSwitch" onclick="camsungTap()"><span><b></b><small></small></span><svg class="motion-ring" viewBox="0 0 24 24" aria-hidden="true"><circle class="rail-circle" cx="12" cy="12" r="9.5"/><circle class="arc" cx="12" cy="12" r="9.5" pathLength="100"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <div class="devIssue" role="alert" hidden><span></span><button></button></div>
+   </div>
+  </div>
+  <p class="devNote">기종에 따라 소리가 날 수 있으니 직접 확인하세요. 앱을 지우기 전에 셔터음 스위치를 끄면 원래대로 돌아가요.</p>
+ </div>
+</section>
