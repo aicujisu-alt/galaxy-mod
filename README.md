@@ -1,12 +1,18 @@
 <p align="center"><img src="docs/icon.svg" width="112" alt="갤럭시MOD 아이콘"></p>
 <h1 align="center">갤럭시MOD</h1>
 <p align="center">갤럭시의 애니메이션 속도, 디버깅 스위치, 카메라 셔터음 설정을 한 앱에서 바꿉니다.<br>루팅과 PC가 필요 없습니다.</p>
+<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.2/GalaxyMOD_v1.2.apk"><b>⬇️ 갤럭시MOD v1.2 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.2">버전 정보</a></p>
 
 ![앱 화면](docs/screens.png)
 
 > [!IMPORTANT]
-> 히든테크의 **Motion Lab 0.6.0-beta**를 고친 **비공식 수정판**입니다. 히든테크나 삼성전자가 만들거나 지원하지 않습니다.
-> 원본의 권리는 히든테크에 있으므로 이 저장소에는 **APK가 없습니다.** 원본 APK를 가진 분이 직접 빌드하는 수정 소스만 공개합니다.
+> 히든테크의 **Motion Lab 0.6.0-beta**를 고친 **비공식 수정판**이며, **원작자 히든테크의 허락을 받아 배포합니다.** (2026년 12월 23일)
+> 원본의 권리는 히든테크에 있습니다. 히든테크나 삼성전자가 만들거나 지원하는 앱이 아니니, 문의는 이 저장소의 Issues에 남겨 주세요.
+
+## 설치하기
+
+1. 휴대전화에서 위의 **APK 다운로드**를 누릅니다.
+2. 받은 파일을 열고, 물어보면 이 출처의 앱 설치를 허용합니다. 삼성의 보안 위험 자동 차단이 켜져 있으면 설치가 막힐 수 있습니다.
 
 ## 기능
 
@@ -59,8 +65,8 @@ export KEY_PASS='내가 정한 비밀번호'
 
 ## 권리와 출처
 
-- **Motion Lab** © 히든테크. 원본 앱의 코드와 자산은 이 저장소의 공개 대상이 아닙니다. 다만 `patch.py`의 치환 문구와 `Identity.java`, `OnDevice.java`, `design/motion.js` 일부는 원본의 동작과 구조를 이어받았습니다. 권리자가 요청하면 해당 내용을 내리겠습니다.
-- **camsung** © Eric Park, [GPL-3.0](https://github.com/ericswpark/camsung). 저장소에 포함하지 않고 빌드할 때 내려받습니다.
+- **Motion Lab** © 히든테크. 원본 앱의 코드와 자산은 이 저장소의 소스에 포함하지 않으며, 배포하는 APK에는 원작자의 허락을 받아 들어 있습니다. `patch.py`의 치환 문구와 `Identity.java`, `OnDevice.java`, `design/motion.js` 일부는 원본의 동작과 구조를 이어받았습니다. 권리자가 요청하면 해당 내용을 내리겠습니다.
+- **camsung** © Eric Park, [GPL-3.0](https://github.com/ericswpark/camsung). 공식 1.2.1 APK를 수정 없이 넣었습니다. [소스](https://github.com/ericswpark/camsung/tree/1.2.1)
 - Galaxy, One UI, Home Up은 삼성전자의 상표입니다.
 
 별도의 오픈소스 라이선스는 지정하지 않았습니다.
