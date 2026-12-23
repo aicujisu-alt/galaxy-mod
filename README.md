@@ -5,10 +5,6 @@
 
 ![앱 화면](docs/screens.png)
 
-> [!IMPORTANT]
-> 히든테크의 **Motion Lab 0.6.0-beta**를 고친 **비공식 수정판**이며, **원작자 히든테크의 허락을 받아 배포합니다.** (2026년 12월 23일)
-> 원본의 권리는 히든테크에 있습니다. 히든테크나 삼성전자가 만들거나 지원하는 앱이 아니니, 문의는 이 저장소의 Issues에 남겨 주세요.
-
 ## 설치하기
 
 1. 휴대전화에서 위의 **APK 다운로드**를 누릅니다.
@@ -27,28 +23,11 @@
 - 무음·진동 모드일 때 카메라 셔터음을 끄고, 현재 설정 상태를 보여줍니다.
 - 재부팅할 때마다 셔터음 설정을 다시 적용하는 [camsung](https://github.com/ericswpark/camsung)을 앱 안에서 설치합니다.
 
-## 원본에서 바뀐 점
+## Update
 
 - 기기 탭 전체(디버깅·셔터음 스위치, 상태 표시, camsung 설치)를 추가했습니다.
 - 화면을 두 개의 탭으로 다시 디자인하고 아이콘을 바꿨습니다.
 - 휴대전화 안에서 쓰는 ADB 연결용 키를 앱 전용 저장공간에 보관해, 페어링을 한 번만 하면 됩니다.
-- 패키지 이름이 `kr.hiddentech.motionlab.mod`라서 원본과 함께 설치할 수 있습니다.
-
-## 직접 빌드하기
-
-준비물: macOS 또는 Linux, JDK 21, Python 3, [apktool](https://apktool.org), [dex2jar](https://github.com/pxb1988/dex2jar), Android SDK(`build-tools;36.0.0`, `platforms;android-36`)
-
-1. 이 저장소를 내려받습니다.
-2. 원본 APK를 `MotionLab.apk`라는 이름으로 폴더에 넣습니다. 지원 버전이 아니면 빌드가 멈춥니다.
-3. 아래 명령을 실행합니다.
-
-```bash
-export ANDROID_HOME=~/Library/Android/sdk   # 내 SDK 위치
-export KEY_PASS='내가 정한 비밀번호'
-./build.sh
-```
-
-`GalaxyMOD.apk`가 만들어집니다. camsung은 공식 배포본을 내려받아 해시를 확인한 뒤 수정 없이 넣습니다. 서명 키 `my.jks`는 처음 빌드할 때 만들어지며, 같은 키로 서명해야 업데이트할 수 있으니 잘 보관하고 공개하지 마세요.
 
 ## 처음 사용하기
 
@@ -65,7 +44,6 @@ export KEY_PASS='내가 정한 비밀번호'
 
 ## 권리와 출처
 
-- **Motion Lab** © 히든테크. 원본 앱의 코드와 자산은 이 저장소의 소스에 포함하지 않으며, 배포하는 APK에는 원작자의 허락을 받아 들어 있습니다. `patch.py`의 치환 문구와 `Identity.java`, `OnDevice.java`, `design/motion.js` 일부는 원본의 동작과 구조를 이어받았습니다. 권리자가 요청하면 해당 내용을 내리겠습니다.
 - **camsung** © Eric Park, [GPL-3.0](https://github.com/ericswpark/camsung). 공식 1.2.1 APK를 수정 없이 넣었습니다. [소스](https://github.com/ericswpark/camsung/tree/1.2.1)
 - Galaxy, One UI, Home Up은 삼성전자의 상표입니다.
 
