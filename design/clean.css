@@ -76,8 +76,10 @@ h1{font-size:20px;letter-spacing:-.03em}
 input[type=range]{height:48px}
 input[type=range]::-webkit-slider-runnable-track{height:4px}
 input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px;border:0}
-.sameAll{display:flex;gap:8px;padding:8px 0 16px}
-.sameAll button{flex:1;min-height:46px;border-radius:var(--inner);background:var(--pale);font-size:14px;font-weight:600}
+.ready{display:flex;gap:8px;padding:14px 0 12px}
+.ready button{flex:1;padding:0 4px;min-height:46px;border-radius:var(--inner);background:var(--pale);font-size:14px;font-weight:600}
+.ready button:first-child{flex:1.35}
+.ready button[aria-pressed=true]{background:var(--btn);color:#fff}
 /* Apply bar and navigation */
 footer{background:none;animation:barIn .22s var(--curve)}
 @keyframes barIn{from{transform:translateY(24px);opacity:0}}

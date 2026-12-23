@@ -7,6 +7,7 @@ $('controls').innerHTML=labels.map((name,i)=>`
 let picked=false,undoFrom=null;
 const homeReady=()=>installState==='READY';
 const matching=()=>profiles.findIndex(p=>eq(p.scales,draft));
+const ownName=()=>['히든테크 추천','기본','빠르게'][presets.findIndex(p=>eq(p,draft))]||'직접 조절';
 const scaleNotes=['화면 전환과 효과가 조금 길어져요.','시스템 기본 속도예요.','모든 동작이 조금 짧아져요.'];
 // Without Home Up only the scales change, so the example stretches the normal movement by them.
 function shownProfile(){
@@ -25,9 +26,10 @@ function describe(){
  // The scales are listed under the fine adjustment, so only the Home Up times are added here.
  $('styleSummary').hidden=$('measurements').hidden=!full;
  if($('styleSummary').textContent!==descriptions[styleIndex][0])$('styleSummary').textContent=descriptions[styleIndex][0];
- $('styleText').textContent=own?'직접 조절한 값이에요.':full?descriptions[styleIndex][1]:scaleNotes[styleIndex];
- $('compare1').textContent=own?'직접 조절':p.title;
+ $('styleText').textContent=own?(ownName()==='직접 조절'?'직접 조절한 값이에요.':'세부 조절에서 고른 배율이에요.'):full?descriptions[styleIndex][1]:scaleNotes[styleIndex];
+ $('compare1').textContent=own?ownName():p.title;
  $('openTime').textContent=sec(p.open[0]);$('closeTime').textContent=sec(p.close[9]);
+ document.querySelectorAll('.ready button').forEach((b,i)=>b.setAttribute('aria-pressed',String(eq(presets[i],draft))));
  $('moreText').textContent=draft.map(fmt).join('  ·  ');
 }
 function pickStyle(i,animate=true){
@@ -36,7 +38,7 @@ function pickStyle(i,animate=true){
  if(animate)picked=dirty=true;
  update();preview(animate);
 }
-function setAll(v){if(busy)return;draft=[v,v,v];picked=false;dirty=true;update();preview(true)}
+function choose(i){if(busy)return;draft=presets[i].slice();picked=false;dirty=true;update();preview(true)}
 function set(i,v){if(busy)return;draft[i]=Math.round(Math.min(10,Math.max(0,v))*100)/100;picked=false;dirty=true;update(i)}
 function step(i,n){set(i,draft[i]+n/100)}
 function cancelChange(){if(busy||!current)return;draft=current.slice();dirty=false;settle();update();preview(true)}
@@ -97,7 +99,7 @@ function update(changed=-1){
  });
  const count=current?draft.filter((v,i)=>v!==current[i]).length:0,full=picked&&homeReady(),own=matching()!==styleIndex;
  $('applyBar').hidden=deviceTab||!(busy||count||(current&&full));
- $('barTitle').textContent=own?'직접 조절':profiles[styleIndex].title;
+ $('barTitle').textContent=own?ownName():profiles[styleIndex].title;
  $('barText').textContent=full?'홈업 값까지 함께':count+'개 값 변경';
  const label=ready?'적용':'연결하고 적용';
  if(!busy&&$('apply').textContent!==label)$('apply').textContent=label;

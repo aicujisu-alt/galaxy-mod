@@ -25,7 +25,7 @@ edit('AndroidManifest.xml',
             </intent-filter>
         </service>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 17'),('0.6.0-beta','0.6.0-beta-mod5'))
+edit('apktool.yml',('versionCode: 12','versionCode: 18'),('0.6.0-beta','1.2'))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
