@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 import android.app.StatusBarManager;
 import android.content.ComponentName;

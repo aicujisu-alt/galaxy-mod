@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 import android.content.Context;
 import java.io.ByteArrayInputStream;
@@ -66,7 +66,7 @@ final class Identity {
     }
 
     private X509Certificate certify(PublicKey open) throws Exception {
-        X500Name name = new X500Name("CN=Motion Lab");
+        X500Name name = new X500Name("CN=GalaxyMOD");
         AlgorithmIdentifier algorithm = new AlgorithmIdentifier(
             new ASN1ObjectIdentifier("1.2.840.113549.1.1.11"), DERNull.INSTANCE);
         long now = System.currentTimeMillis();

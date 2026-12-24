@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 /** Carries one page request to the main thread. */
 final class DeviceCall implements Runnable {

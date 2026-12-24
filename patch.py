@@ -9,27 +9,27 @@ def edit(p,*pairs):
         s=s.replace(a,b)
     open(f'{R}/{p}','w',encoding='utf-8').write(s)
 esc=lambda t:''.join(c if ord(c)<128 else '\\u%04x'%ord(c) for c in t)
-K='smali/kr/hiddentech/motionlab/'; N='kr.hiddentech.motionlab'
+K='smali/kr/hiddentech/motionlab/'; N='kr.hiddentech.motionlab'; P='kr.galaxymod'
 for f in ('OnDevice','Identity'): os.remove(f'{R}/{K}{f}.smali')
 edit('AndroidManifest.xml',
- (f'package="{N}"',f'package="{N}.mod"'),
- ('android:name=".MainActivity"',f'android:name="{N}.MainActivity"'),
- ('android:name=".SetupActivity"',f'android:name="{N}.SetupActivity"'),
+ (f'package="{N}"',f'package="{P}"'),
+ ('android:name=".MainActivity"',f'android:name="{P}.MainActivity"'),
+ ('android:name=".SetupActivity"',f'android:name="{P}.SetupActivity"'),
  ('android:label="Motion Lab"','android:label="갤럭시MOD"'),
  ('    <uses-permission android:name="android.permission.INTERNET"/>\n','    <uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n'),
  ('        <receiver android:exported="false" android:name=".PairReply" android:process=":setup"/>',
-  f'''        <receiver android:exported="false" android:name="{N}.PairReply" android:process=":setup"/>
-        <service android:exported="true" android:icon="@drawable/tile_usb" android:label="USB 디버깅" android:name="{N}.UsbTile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+  f'''        <receiver android:exported="false" android:name="{P}.PairReply" android:process=":setup"/>
+        <service android:exported="true" android:icon="@drawable/tile_usb" android:label="USB 디버깅" android:name="{P}.UsbTile" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>
             </intent-filter>
         </service>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 19'),('0.6.0-beta','1.3'))
+edit('apktool.yml',('versionCode: 12','versionCode: 21'),('0.6.0-beta','1.5'))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
-open(f'{R}/assets/notices.txt','w',encoding='utf-8').write('camsung 1.2.1\nCopyright Eric Park\nGNU General Public License v3.0\n수정하지 않은 원본 APK를 함께 담았습니다.\n소스: https://github.com/ericswpark/camsung\n라이선스: https://www.gnu.org/licenses/gpl-3.0.txt\n\n'+n)
+open(f'{R}/assets/notices.txt','w',encoding='utf-8').write('camsung 1.2.1\nCopyright Eric Park\nGNU General Public License v3.0\n수정하지 않은 원본 APK를 함께 담았습니다.\n소스: https://github.com/ericswpark/camsung\n라이선스: https://www.gnu.org/licenses/gpl-3.0.txt\n\n'+n.replace('Motion Lab · 오픈소스 고지','갤럭시MOD · 오픈소스 고지'))
 open(f'{R}/res/drawable/tile_usb.xml','w').write('''<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
     <path android:fillColor="#ffffffff" android:pathData="M15,7v4h1v2h-3V5h2l-3,-4 -3,4h2v8H8v-2.07c0.7,-0.37 1.2,-1.08 1.2,-1.93 0,-1.21 -0.99,-2.2 -2.2,-2.2s-2.2,0.99 -2.2,2.2c0,0.85 0.5,1.56 1.2,1.93V13c0,1.11 0.89,2 2,2h3v3.05c-0.71,0.37 -1.2,1.1 -1.2,1.95a2.2,2.2 0,0 0,4.4 0c0,-0.85 -0.49,-1.58 -1.2,-1.95V15h3c1.11,0 2,-0.89 2,-2v-2h1V7h-4z"/>
@@ -61,7 +61,9 @@ edit(K+'SetupActivity.smali',(esc('모션랩은 선택한 배율과 홈업 설�
   esc('모션랩은 애니메이션 설정과, 직접 누른 디버깅·카메라 셔터음 스위치, 캠성 설치에만 사용해요. 다음에 다시 페어링하지 않도록 연결용 키를 이 폰의 앱 전용 저장공간에 보관해요.')))
 edit(K+'MainActivity.smali',(esc('연결할 때만 무선 디버깅을 사용합니다.'),esc('연결하거나 카메라 셔터음 설정을 바꾸거나 캠성을 설치할 때만 무선 디버깅을 사용합니다.')))
 edit('assets/privacy.txt',
- ('Motion Lab 개인정보처리방침\n','갤럭시MOD 개인정보처리방침\nModified By JisuPark\n히든테크의 Motion\u00a0Lab을 고친 개인용 수정판입니다. 원제작자가 배포하거나 지원하지 않습니다.\n'),
+ ('Motion Lab 개인정보처리방침\n','갤럭시MOD 개인정보처리방침\nModified By JisuPark\n'),
+ ('히든테크 · 2026년 12월 17일','2026년 12월 24일'),
+ ('인스타그램 @hiddentech.kr로 보내 주세요.','GitHub의 aicujisu-alt/galaxy-mod 저장소 Issues에 남겨 주세요.'),
  ('Motion Lab은 선택한 배율과 홈업 설정을 적용하고 복원하는 데 사용합니다.','Motion Lab은 선택한 배율과 홈업 설정을 적용하고 복원할 때, 그리고 사용자가 누른 USB·무선 디버깅 및 카메라 셔터음 스위치를 바꿀 때 사용합니다.'),
  ('알림이나 직접 입력 창으로 받은 페어링 코드와 연결용 임시 키를 앱의 파일이나 로그에 저장하지 않습니다.','페어링 코드는 앱의 파일이나 로그에 저장하지 않습니다. 연결용 키는 다시 페어링하지 않도록 앱 전용 저장공간에 보관하며, 카메라 셔터음 설정을 바꾸거나 캠성을 설치할 때만 사용합니다. 이때 무선 디버깅이 잠시 켜졌다가 원래 상태로 돌아갑니다.'),
  ('앱 데이터 삭제 또는 앱 제거 시 남은 백업과 안내 기록이 삭제됩니다.','처음 바꾸기 전의 셔터음 설정도 함께 보관합니다. 앱 데이터 삭제 또는 앱 제거 시 남은 백업과 안내 기록, 연결용 키가 삭제됩니다.'))
@@ -145,7 +147,7 @@ save('setup',t)
 for f in ('notification','icon_back'): shutil.copy(f'design/{f}.xml',f'{R}/res/drawable/{f}.xml')
 shutil.copy('design/icon.xml',f'{R}/res/drawable/mark.xml')
 edit('res/mipmap-anydpi/ic_launcher.xml',('@color/icon_bg','@drawable/icon_back'))
-edit(K+'MainActivity.smali',(esc('히든테크의 갤럭시 애니메이션 조절 도구입니다.'),esc('갤럭시 설정 도구입니다. 히든테크의 Motion\u00a0Lab을 고친 개인용 수정판입니다.')),
+edit(K+'MainActivity.smali',(esc('히든테크의 갤럭시 애니메이션 조절 도구입니다.'),esc('갤럭시 설정 도구입니다.')),
  (esc('간편 설정의 움직임'),esc('모션 화면의 움직임')))
 
 # New name everywhere, with the Korean particle that fits it
@@ -160,3 +162,9 @@ for f in ('MainActivity','SetupActivity','SetupSession'):
     def line(m): return esc(rename(re.sub(r'\\u([0-9a-f]{4})',lambda u:chr(int(u[1],16)),m[0])))
     t=re.sub(r'const-string(?:/jumbo)? .*(?:Motion Lab|\\ubaa8\\uc158\\ub7a9).*',line,t)
     open(f'{R}/{K}{f}.smali','w',encoding='utf-8').write(t)
+
+# Own package name for the classes too; everything above still uses the original one
+shutil.move(f'{R}/{K}',f'{R}/smali/kr/galaxymod'); os.rmdir(f'{R}/smali/kr/hiddentech')
+for f in os.listdir(f'{R}/smali/kr/galaxymod'):
+    p=f'{R}/smali/kr/galaxymod/{f}'; t=open(p,encoding='utf-8').read()
+    open(p,'w',encoding='utf-8').write(t.replace(N.replace('.','/'),P.replace('.','/')))

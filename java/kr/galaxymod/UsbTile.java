@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 import android.annotation.SuppressLint;
 import android.app.PendingIntent;

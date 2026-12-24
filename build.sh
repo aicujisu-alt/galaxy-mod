@@ -18,9 +18,9 @@ sum() { shasum -a 256 "$1" | cut -d' ' -f1; }
 [ -f orig.jar ] || { unzip -oq MotionLab.apk classes.dex; d2j-dex2jar -f -o orig.jar classes.dex; rm classes.dex; }
 python3 patch.py
 
-rm -rf cls un.apk && mkdir cls && cp orig.jar base.jar
-zip -qd base.jar 'kr/hiddentech/motionlab/OnDevice.class' 'kr/hiddentech/motionlab/Identity.class'
-javac -nowarn --release 17 -cp "$J:base.jar" -d cls java/kr/hiddentech/motionlab/*.java
+rm -rf cls un.apk && mkdir cls && python3 relocate.py orig.jar base.jar kr/hiddentech/motionlab kr/galaxymod
+zip -qd base.jar kr/galaxymod/OnDevice.class kr/galaxymod/Identity.class
+javac -nowarn --release 17 -cp "$J:base.jar" -d cls java/kr/galaxymod/*.java
 "$B/d8" --release --min-api 30 --lib "$J" --classpath base.jar --output cls $(find cls -name '*.class')
 apktool b mod -o un.apk
 (cd cls && mv classes.dex classes2.dex && zip -q ../un.apk classes2.dex)

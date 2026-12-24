@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 import android.content.Context;
 import java.io.File;

@@ -7,7 +7,7 @@ $('controls').innerHTML=labels.map((name,i)=>`
 let picked=false,undoFrom=null;
 const homeReady=()=>installState==='READY';
 const matching=()=>profiles.findIndex(p=>eq(p.scales,draft));
-const ownName=()=>['히든테크 추천','기본','빠르게'][presets.findIndex(p=>eq(p,draft))]||'직접 조절';
+const ownName=()=>['추천','기본','빠르게'][presets.findIndex(p=>eq(p,draft))]||'직접 조절';
 const scaleNotes=['화면 전환과 효과가 조금 길어져요.','시스템 기본 속도예요.','모든 동작이 조금 짧아져요.'];
 // Without Home Up only the scales change, so the example stretches the normal movement by them.
 function shownProfile(){

@@ -1,4 +1,4 @@
-package kr.hiddentech.motionlab;
+package kr.galaxymod;
 
 import android.content.Context;
 import android.os.Build;
@@ -28,7 +28,7 @@ final class OnDevice extends AbsAdbConnectionManager {
 
     @Override protected PrivateKey getPrivateKey() { return identity.key; }
     @Override protected Certificate getCertificate() { return identity.certificate; }
-    @Override protected String getDeviceName() { return "MotionLab@localhost"; }
+    @Override protected String getDeviceName() { return "GalaxyMOD@localhost"; }
 
     private static boolean valid(int port) { return port >= 1024 && port <= 65535; }
 
