@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.svg" width="112" alt="갤럭시MOD 아이콘"></p>
 <h1 align="center">갤럭시MOD</h1>
 <p align="center">갤럭시의 애니메이션 속도, 디버깅 스위치, 카메라 셔터음 설정을 한 앱에서 바꿉니다.<br>루팅과 PC가 필요 없습니다.</p>
-<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.2/GalaxyMOD_v1.2.apk"><b>⬇️ 갤럭시MOD v1.2 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.2">버전 정보</a></p>
+<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.3/GalaxyMOD_v1.3.apk"><b>⬇️ 갤럭시MOD v1.3 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.3">버전 정보</a></p>
 
 ![앱 화면](docs/screens.png)
 

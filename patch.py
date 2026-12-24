@@ -25,7 +25,7 @@ edit('AndroidManifest.xml',
             </intent-filter>
         </service>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 18'),('0.6.0-beta','1.2'))
+edit('apktool.yml',('versionCode: 12','versionCode: 19'),('0.6.0-beta','1.3'))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
@@ -112,9 +112,12 @@ for f in ('set','step','choose','reset'): t=re.sub(rf'^function {f}\(.*\n','',t,
 save('index',t)
 edit('assets/index.html',
  ("querySelectorAll('.miniDisplay')","querySelectorAll('#previewPair .screen')"),
- ("el.querySelector('.weatherWindow'),el.querySelector('.cloudIcon')","el.querySelector('.appWindow'),el.querySelector('.appIcon')"),
- # Start of the opening window: the tile at 10%, 58% on a .56 screen
- ("(9.14*(1-y))+'%) scale('+(.21+.79*z)+','+(.1365+.8635*z)+')'","(13.88*(1-y))+'%) scale('+(.21+.79*z)+','+(.1176+.8824*z)+')'"),
+ ("el.querySelector('.weatherWindow'),el.querySelector('.cloudIcon')","el.querySelector('.appWindow'),el.querySelector('.appIcon'),...el.querySelectorAll('.bars')"),
+ ("const [wall,launcher,win,icon]=nodes,","const [wall,launcher,win,icon,light,dark]=nodes,[ix,iy,is]=iconBox,dx=(ix+is/2-180)/3.6,dy=(iy+is/2-390)/7.8,sx=is/360,sy=is/780,"),
+ # The window grows out of the gallery icon, and both keep the same round corners on the way
+ (re.search(r" win\.style\.transform=.*\n win\.style\.borderRadius=.*\n",page('index'))[0],
+  " const w=sx+(1-sx)*z,h2=sy+(1-sy)*z,round=18+30*unit(z);\n win.style.transform='translate('+dx*(1-x)+'%,'+dy*(1-y)+'%) scale('+w+','+h2+')';\n win.style.borderRadius=round/3.6/w+'% / '+round/7.8/h2+'%';\n"),
+ (" icon.style.transform='scale('+(1+unit(z)*.6)+')';\n"," icon.style.transform='translate('+-dx*x/sx+'%,'+-dy*y/sy+'%) scale('+(1+unit(z)*(1/sx-1))+')';\n light.style.opacity=z>.8?0:1;dark.style.opacity=z>.8?1:0;\n"),
  ("renderDevice(devices[1],profiles[styleIndex],0,1)","renderDevice(devices[1],shownProfile(),0,1)"),
  ("const p=profiles[styleIndex],stop=Math.max(p.open[5],demoBase.open[5])+270;\n const end=stop+Math.max(p.close[9],850);","const p=shownProfile(),stop=Math.max(p.open[5],demoBase.open[5])+270;\n const end=stop+Math.max(p.close[9],850*Math.max(1,Math.min(3,draft[1])));"),
  ("   cancelAnimationFrame(frame);\n   if(detailed)preview(false);\n",""),

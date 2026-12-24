@@ -25,26 +25,20 @@ h1{font-size:20px;letter-spacing:-.03em}
 .go{flex:none;width:18px;height:18px;color:var(--off)}
 /* Preview */
 .stage{padding:20px 12px 4px 18px}
-#previewPair{display:flex;justify-content:center;gap:clamp(28px,11vw,52px);width:100%}
+#previewPair{display:flex;justify-content:center;gap:clamp(18px,7vw,34px);width:100%}
 #previewPair:enabled:active{transform:none}
 #previewPair:disabled{opacity:1}
-.mini{width:min(29vw,118px,15.500vh);font-size:14px;font-weight:500;color:var(--low);text-align:center}
-.mini>span:last-child{display:block;margin-top:10px}
+.mini{width:min(34vw,132px,20vh);font-size:14px;font-weight:500;color:var(--low);text-align:center}
+.mini>span:last-child{display:block;margin-top:12px}
+.mini svg{display:block;width:100%;height:100%;stroke:none}
 .mini.chosen{color:var(--active);font-weight:650}
-.screen{display:block;position:relative;aspect-ratio:.56;overflow:hidden;isolation:isolate;border-radius:15% / 8.400%;background:#7e8797;box-shadow:0 0 0 1px #0002}
-.chosen .screen{background:#0b57d0}
-[data-mode=dark] .screen{background:#4a505d}
-[data-mode=dark] .chosen .screen{background:#1f56bd}
-.wall{position:absolute;inset:-1px;background:linear-gradient(160deg,#ffffff38,transparent 62%);transform-origin:50% 70%}
-.miniLauncher,.appWindow{position:absolute;inset:0}
-.tile,.appIcon{position:absolute;width:21%;aspect-ratio:1;border-radius:30%;background:#ffffff59}
-.appIcon{left:10%;top:58%;background:#fff}
-.appWindow{overflow:hidden;background:#fff;padding:24% 13% 0}
-.appWindow i{display:block;height:4.500%;border-radius:4px;background:#e3e6ec;margin-bottom:7%}
-.appWindow i:first-child{height:34%;border-radius:9px;margin-bottom:12%}
-.chosen .appWindow i:first-child{background:#cfe0fb}
-.appWindow i:last-child{width:60%}
-[data-mode=dark] .appWindow{background:#2c2f37}[data-mode=dark] .appWindow i{background:#444955}[data-mode=dark] .chosen .appWindow i:first-child{background:#3d61a3}
+.body{display:block;padding:2.600%;border-radius:15.500% / 7.400%;background:#0b0c10;box-shadow:0 0 0 1px #9ea3ae,0 6px 14px #1a203326}
+.screen{display:block;position:relative;aspect-ratio:360/780;overflow:hidden;isolation:isolate;border-radius:13.500% / 6.230%;background:#4a5389}
+.wall{position:absolute;inset:-1px;transform-origin:50% 70%}
+.miniLauncher,.appWindow,.bars{position:absolute;inset:0}
+.appIcon{position:absolute;aspect-ratio:1}
+.appWindow{overflow:hidden;background:#fff}
+.lens{position:absolute;left:47.400%;top:2.300%;width:5.200%;aspect-ratio:1;border-radius:50%;background:#05060a}
 #previewPair.playing :is(.miniLauncher,.appWindow,.appIcon,.wall){will-change:transform,opacity}
 .player{display:flex;align-items:center;gap:2px;min-height:48px;font-size:14px;color:var(--low)}
 #playback{display:grid;place-items:center;width:44px;height:48px;margin-left:-14px}
