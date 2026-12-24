@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.svg" width="112" alt="갤럭시MOD 아이콘"></p>
 <h1 align="center">갤럭시MOD</h1>
 <p align="center">갤럭시의 애니메이션 속도, 디버깅 스위치, 카메라 셔터음 설정을 한 앱에서 바꿉니다.<br>루팅과 PC가 필요 없습니다.</p>
-<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.5/GalaxyMOD_v1.5.apk"><b>⬇️ 갤럭시MOD v1.5 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.5">버전 정보</a></p>
+<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.6/GalaxyMOD_v1.6.apk"><b>⬇️ 갤럭시MOD v1.6 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.6">버전 정보</a></p>
 
 ![앱 화면](docs/screens.png)
 
@@ -10,11 +10,11 @@
 1. 휴대전화에서 위의 **APK 다운로드**를 누릅니다.
 2. 받은 파일을 열고, 물어보면 이 출처의 앱 설치를 허용합니다. 삼성의 보안 위험 자동 차단이 켜져 있으면 설치가 막힐 수 있습니다.
 
-**v1.3 이하를 쓰고 있다면** v1.5는 새 앱으로 설치되므로 아래 순서로 옮기세요.
+**v1.3 이하를 쓰고 있다면** v1.5부터는 새 앱으로 설치되므로 아래 순서로 옮기세요.
 
 1. 옛 앱에서 **백업 및 복원 → 전체 복원**을 누르고 셔터음 스위치를 끕니다.
 2. 옛 앱을 삭제합니다.
-3. v1.5를 설치하고 페어링을 한 번 다시 합니다.
+3. 새 버전을 설치하고 페어링을 한 번 다시 합니다.
 4. 빠른 설정의 USB 디버깅 타일을 썼다면 다시 추가합니다.
 
 ## 기능
