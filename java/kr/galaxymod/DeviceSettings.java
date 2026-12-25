@@ -136,9 +136,11 @@ final class DeviceSettings {
         if (!ScaleStore.ready(app)) return "PERMISSION";
         if (!Identity.file(app).exists()) return "PAIR";
         if (!onWifi()) return "NO_WIFI";
-        boolean before = isOn(WIFI);
+        // Still on from a job that was cut off does not count as switched on by the person.
+        boolean before = isOn(WIFI) && !WirelessReturn.due(app);
         try {
             if (!before) {
+                WirelessReturn.expect(app);
                 String refused = set(WIFI, true);
                 if (!refused.isEmpty()) return refused;
             }

@@ -23,9 +23,10 @@ edit('AndroidManifest.xml',
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>
             </intent-filter>
-        </service>'''))
+        </service>
+        <service android:exported="false" android:name="{P}.WirelessReturn" android:permission="android.permission.BIND_JOB_SERVICE"/>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 22'),('0.6.0-beta','1.6'))
+edit('apktool.yml',('versionCode: 12','versionCode: 23'),('0.6.0-beta','1.7'))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
@@ -36,6 +37,8 @@ open(f'{R}/res/drawable/tile_usb.xml','w').write('''<?xml version="1.0" encoding
 </vector>
 ''')
 L='Lkr/hiddentech/motionlab/'
+edit(K+'MainActivity.smali',(f'    invoke-super {{p0, p1}}, {L}BaseScreen;->onCreate(Landroid/os/Bundle;)V\n',
+ f'    invoke-super {{p0, p1}}, {L}BaseScreen;->onCreate(Landroid/os/Bundle;)V\n\n    invoke-static {{p0}}, {L}WirelessReturn;->resume(Landroid/content/Context;)V\n'))
 edit(K+'SetupSession.smali',
  (f'    invoke-direct {{v1}}, {L}OnDevice;-><init>()V',
   f'    iget-object v2, p0, {L}SetupSession;->app:Landroid/content/Context;\n\n    invoke-direct {{v1, v2}}, {L}OnDevice;-><init>(Landroid/content/Context;)V'),

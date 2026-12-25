@@ -16,7 +16,7 @@ import org.json.JSONObject;
 
 /** Connects the device tab in index.html with DeviceSettings. */
 final class DeviceControls {
-    private static final ExecutorService worker = Executors.newSingleThreadExecutor();
+    static final ExecutorService worker = Executors.newSingleThreadExecutor();
     private static String busy = "";
 
     private DeviceControls() { }
@@ -47,7 +47,10 @@ final class DeviceControls {
             try {
                 switch (row) {
                     case "usb": problem = device.set(DeviceSettings.USB, on); break;
-                    case "wireless": problem = device.set(DeviceSettings.WIFI, on); break;
+                    case "wireless":
+                        WirelessReturn.done(screen);
+                        problem = device.set(DeviceSettings.WIFI, on);
+                        break;
                     case "all": problem = device.allOff(); break;
                     case "camsung": problem = device.installCamsung(); break;
                     default: problem = device.setQuiet(on);
