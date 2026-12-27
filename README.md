@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.svg" width="112" alt="갤럭시MOD 아이콘"></p>
 <h1 align="center">갤럭시MOD</h1>
 <p align="center">갤럭시의 애니메이션 속도, 디버깅 스위치, 카메라 셔터음 설정을 한 앱에서 바꿉니다.<br>루팅과 PC가 필요 없습니다.</p>
-<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.9.1/GalaxyMOD_v1.9.1.apk"><b>⬇️ 갤럭시MOD v1.9.1 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.9.1">버전 정보</a></p>
+<p align="center"><a href="https://github.com/aicujisu-alt/galaxy-mod/releases/download/v1.9.2/GalaxyMOD_v1.9.2.apk"><b>⬇️ 갤럭시MOD v1.9.2 APK 다운로드</b></a><br>Android 11 이상 · 약 10MB · <a href="https://github.com/aicujisu-alt/galaxy-mod/releases/tag/v1.9.2">버전 정보</a></p>
 
 ![앱 화면](docs/screens.png)
 
@@ -13,14 +13,14 @@
 
 ## 기능
 
+**디버깅**
+- USB 디버깅과 무선 디버깅을 켜고 끕니다. USB 디버깅은 빠른 설정 타일로도 추가할 수 있습니다.
+
 **애니메이션**
 - 부드럽게, 균형 있게, 빠르게 중에서 고르고, 폰 그림에서 기본 움직임과 비교합니다.
 - 창, 화면 전환, 애니메이터 배율을 0.01 단위로 조절합니다. 추천, 기본, 빠르게(0.5배) 버튼으로 한 번에 고를 수도 있습니다.
 - 적용한 뒤 바로 되돌릴 수 있고, 처음 값은 자동으로 백업합니다.
 - Home Up 18.0.00.42가 있으면 앱 실행과 홈 복귀 움직임도 함께 바꿉니다.
-
-**디버깅**
-- USB 디버깅과 무선 디버깅을 켜고 끕니다. USB 디버깅은 빠른 설정 타일로도 추가할 수 있습니다.
 
 **카메라**
 - 무음·진동 모드일 때 카메라 셔터음을 끄고, 현재 설정 상태를 보여줍니다.
