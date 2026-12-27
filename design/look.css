@@ -1,0 +1,75 @@
+/* Shared by both pages. Settings style: grey ground, white lists, one blue for "on". */
+:root{--bg:#f2f2f2;--card:#fff;--ink:#0c0c0c;--low:#666;--line:#ebebeb;--on:#175ad9;--btn:#175ad9;--fill:#e6e6e6;--off:#8c8c8c;--inv:#fff;--sl:#2c2c2c;--no:#dcdcdc;--sep:#d8d8d8;--soft:#f2f2f2;--warm:#fdeee1;--warn:#8a3d0c;--stage:#d3dae6;color-scheme:light}
+[data-mode=dark]{--bg:#000;--card:#1b1b1b;--ink:#f6f6f6;--low:#a3a3a3;--line:#2e2e2e;--on:#97bcff;--btn:#3b78ee;--fill:#343434;--off:#6e6e6e;--inv:#000;--sl:#d9d9d9;--no:#2e2e2e;--sep:#3b3b3b;--soft:#2b2b2b;--warm:#38220f;--warn:#ffbd8a;--stage:#262d3a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit;background:none;border:0;text-align:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}
+button:enabled:active{opacity:.6}
+:focus{outline:none}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* A page fills the screen and scrolls on its own, so the list keeps its place on the way back. */
+.pg{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 24px}
+.in{max-width:600px;margin:0 auto}
+.pg.go>.in{animation:in .22s cubic-bezier(.2,.7,.2,1)}.pg.come>.in{animation:come .22s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateX(26px)}}@keyframes come{from{opacity:0;transform:translateX(-26px)}}
+.top{position:relative;min-height:112px;padding:16px 48px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.top h1{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.top p{margin-top:4px;font-size:14.5px;color:var(--low)}.top p.on{color:var(--on);font-weight:600}
+.sub{display:flex;align-items:center;gap:4px;min-height:60px;padding:4px 2px 4px 0}
+.sub h1{flex:1;font-size:21px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.bk{width:46px;height:48px;display:grid;place-items:center}.bk svg{width:22px;height:22px}
+.sub .x{min-height:48px;padding:0 14px;font-size:15px;font-weight:600;color:var(--low)}
+.c{display:block;width:100%;background:var(--card);border-radius:27px;padding:4px 18px;margin-bottom:12px;border:0;min-width:0}
+.note{font-size:13.5px;line-height:1.5;color:var(--low);padding:2px 20px 14px}
+/* Rows */
+.r{display:flex;align-items:center;gap:15px;width:100%;min-height:64px;padding:10px 0;position:relative}
+.x{position:relative}.sub .x{position:static}
+.c>:not([hidden])~.r:before,.c>:not([hidden])~.x:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.c>:not([hidden])~.ic:before,.c>:not([hidden])~.x:before{left:51px}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+.tx small{display:block;font-size:13.5px;line-height:1.42;color:var(--low);margin-top:1px}
+.tx small:empty{display:none}.tx small em{font-style:normal;color:var(--on);font-weight:600}
+.i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff}.i svg{width:20px;height:20px}
+.sep{flex:none;width:1px;height:26px;background:var(--sep)}
+.sw{flex:none;width:45px;height:26px;border-radius:26px;background:var(--off);position:relative;transition:background .2s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true]>.sw{background:var(--btn)}[aria-checked=true]>.sw:after{transform:translateX(19px)}
+.ra{flex:none;width:23px;height:23px;border-radius:50%;border:2px solid var(--off)}[aria-checked=true]>.ra{border:7px solid var(--btn)}
+/* Dots that wait. They take the place of a switch or stand in a button. */
+.dots{flex:none;display:none;width:45px;justify-content:center;gap:5px}
+.dots i,button[data-wait]:before,button[data-wait]:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:dot .9s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+button[data-wait]:after{animation-delay:.3s}button[data-wait]{display:flex;align-items:center;justify-content:center;gap:10px;opacity:1}
+@keyframes dot{from{opacity:.2}to{opacity:1}}
+[aria-busy=true]:disabled{opacity:1}[aria-busy=true]>.dots{display:flex}[aria-busy=true]>.sw{display:none}
+.issue{display:flex;align-items:center;gap:10px;background:var(--warm);color:var(--warn);border-radius:18px;padding:10px 16px;margin:0 0 12px;font-size:14px;line-height:1.5}
+.issue span{flex:1}.issue button{flex:none;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* Pills */
+.pill{min-height:46px;border-radius:25px;padding:8px 20px;background:var(--ink);color:var(--inv);font-size:15.5px;font-weight:700;line-height:1.25;text-align:center}
+.pill.lite{background:var(--no);color:var(--ink)}
+.txt{min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.bar{flex:none;padding:10px 20px 18px}.bar>div{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.bar .pill{flex:1;min-height:50px;font-size:16.5px}
+/* Check list for everything that happens in an order */
+.st{display:flex;gap:14px;padding:16px 0}.st+.st{border-top:1px solid var(--line)}
+.st>.k{flex:none;min-width:26px;height:26px;border-radius:50%;border:2px solid var(--off);display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;color:var(--low)}
+.st>.k svg{width:14px;height:14px;stroke-width:2.8}
+.st>div{flex:1;min-width:0}
+.st b{font-size:16.5px;font-weight:600;letter-spacing:-.02em}.st p{font-size:14px;line-height:1.52;color:var(--low);margin-top:3px}
+.st.ok>.k{background:var(--btn);border-color:var(--btn);color:#fff}.st.ok>div>b{color:var(--low);font-weight:500}
+.st.now>.k{border-color:var(--ink);background:var(--ink);color:var(--inv)}
+.st .pill{margin-top:12px}.st .txt{display:block}
+.st .issue{margin:10px 0 0}
+details>summary{display:flex;align-items:center;gap:8px;min-height:52px;font-size:15.5px;font-weight:600;cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:"";margin-left:auto;margin-right:4px;width:8px;height:8px;border:solid var(--low);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+@media(max-width:340px){.pg{padding-inline:8px}.c{padding-inline:14px}.r{gap:12px}.bar{padding-inline:14px}}
+@media(max-height:480px){.top{min-height:62px;padding:6px 48px}.top h1{font-size:22px}.top p{margin:0}.sub{min-height:50px}.bar{padding:6px 20px 8px}.bar .pill{min-height:44px}}
+html[data-reduced=true] *,html[data-reduced=true] *:before,html[data-reduced=true] *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갤럭시MOD</title>
+<style>
+/*@THEME@*/
+/* Preview: one large phone, only its lower part, where apps open and close */
+.pv{background:var(--card);border-radius:27px;overflow:hidden;margin-bottom:12px}
+#stage{display:block;width:100%;height:clamp(150px,31vh,250px);position:relative;background:var(--stage);overflow:hidden}
+#stage:enabled:active,#stage:disabled{opacity:1}
+.ph{position:absolute;left:50%;bottom:22px;width:204px;margin-left:-102px;aspect-ratio:360/780;border-radius:32px;overflow:hidden;box-shadow:0 0 0 6px #0c0c0c,0 0 0 7px #7d7d7d}
+.ph>*{position:absolute;inset:0}.ph svg{width:100%;height:100%;stroke:none}
+.wall{transform-origin:50% 70%}.win{overflow:hidden;background:#fff}
+.ph>.ico{inset:auto;aspect-ratio:1}
+.moving>*{will-change:transform,opacity}
+#held{position:absolute;z-index:1;left:14px;top:14px;background:#000000b8;color:#fff;border-radius:16px;padding:6px 13px;font-size:13.5px;font-weight:600}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px}
+.ctl .txt{text-decoration:none;color:var(--low);padding:0 10px;font-size:14px}.ctl .txt[aria-pressed=true]{color:var(--ink)}
+.seg{display:flex;background:var(--bg);border-radius:24px;padding:2px;font-size:14px;font-weight:600}
+.seg button{min-height:44px;padding:4px 16px;border-radius:22px;color:var(--low);text-align:center}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--inv)}
+.seg.wide{background:var(--no);margin-bottom:12px}.seg.wide button{flex:1;font-size:15px}
+#styles small{white-space:pre-line}
+.txt.mid{display:block;margin:0 auto;padding:0 16px}
+/* Equal pills and thick sliders */
+.p3{display:flex;gap:8px;margin-bottom:12px}
+.p3 button{flex:1 1 0;min-width:0;min-height:44px;padding:4px;border-radius:22px;background:var(--card);text-align:center;font-size:15px;font-weight:600}
+.p3 [aria-pressed=true]{background:var(--ink)!important;color:var(--inv)}
+.c .p3{gap:6px;margin:12px 0 4px}.c .p3 button{background:var(--soft);font-size:14px}
+.sl{padding:14px 0 17px}.sl+.sl{border-top:1px solid var(--line)}
+.sl .n{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;margin-bottom:4px;font-size:16px;font-weight:600}
+.sl .n span{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px}.sl .n small{font-size:13px;font-weight:500;color:var(--low)}
+.sl .n button,.sl .n output{min-height:44px;padding-left:16px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl .n output{display:grid;align-items:center;font-size:17px}
+.t{display:flex;gap:9px;align-items:center}
+.t button{flex:none;width:44px;height:44px;margin:-2px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.t button svg{width:16px;height:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:40px;border-radius:20px;overflow:hidden;touch-action:pan-y;cursor:pointer;background:linear-gradient(90deg,var(--sl) calc(20px + (100% - 40px)*var(--f,0)),#0000 0) var(--fill)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(var(--grip),var(--grip)) 28px 11px/3px 18px no-repeat var(--sl)}
+:root{--grip:#ffffffb8}[data-mode=dark]{--grip:#0009}
+/* Home Up values */
+.say{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:27px;padding:15px 20px;margin-bottom:12px;font-size:15px;line-height:1.5;white-space:pre-line}
+.say:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--off)}
+.say.good:before{background:var(--on)}.say.good{color:var(--on);font-weight:600}
+.say.bad{background:var(--warm);color:var(--warn)}.say.bad:before{background:var(--warn)}
+.tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.tb th{font-size:13px;font-weight:600;color:var(--low);padding:12px 0 6px}
+.tb td{padding:7px 0;border-top:1px solid var(--line);color:var(--low)}
+.tb th:first-child,.tb td:first-child{text-align:left}.tb td:first-child{color:var(--ink)}
+.tb th:nth-child(n+2),.tb td:nth-child(n+2){text-align:right;width:27%;padding-left:6px}
+.tb td:last-child{color:var(--ink);font-weight:650}
+fieldset .t{margin-bottom:2px}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--off);display:grid;place-items:center;color:#fff}
+.ck svg{width:13px;height:13px;stroke-width:3;opacity:0}
+label.r{cursor:pointer}label input{position:absolute;opacity:0;width:1px;height:1px}
+:checked~.ck{background:var(--btn);border-color:var(--btn)}:checked~.ck svg{opacity:1}
+:disabled~*{opacity:.5}label:focus-within .ck{outline:2px solid var(--ink);outline-offset:2px}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin-top:10px;padding:11px 14px;border-radius:16px;background:var(--soft);font-size:14.5px;font-weight:600;line-height:1.4}
+.menu span{flex:1 1 9em}.menu i{font-style:normal;font-size:13.5px;color:var(--warn)}.menu.ok i{color:var(--on)}.menu.idle i{color:var(--low)}
+/* About */
+.mark{display:grid;justify-items:center;gap:4px;padding:22px 0 26px;text-align:center}.mark svg{width:76px;height:76px;margin-bottom:10px}
+.mark b{font-size:22px;letter-spacing:-.03em}.mark small{font-size:14px;color:var(--low)}
+#words{white-space:pre-line;font-size:14.5px;line-height:1.65;padding:16px 20px;user-select:text}#words.legal{font-size:12.5px}
+/* Question and short message */
+dialog{position:fixed;inset:auto 0 0;margin:0 auto 14px;width:min(100% - 24px,420px);max-height:86vh;overflow:auto;border:0;border-radius:27px;background:var(--card);color:var(--ink);padding:24px 24px 10px}
+dialog::backdrop{background:#0007}
+dialog[open]{animation:up .2s cubic-bezier(.2,.7,.2,1)}@keyframes up{from{opacity:0;transform:translateY(20px)}}
+dialog h2{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+dialog p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--low);white-space:pre-line;font-variant-numeric:tabular-nums}
+dialog p.bad{color:var(--warn)}
+dialog input{width:100%;margin-top:16px;padding:6px 2px;font-size:30px;font-weight:600;text-align:center;border-bottom:2px solid var(--ink);user-select:text}
+dialog input:focus-visible{outline:none}
+.two{display:flex;margin-top:14px}.two button{flex:1;min-height:52px;text-align:center;font-size:16.5px;font-weight:700}
+.two button+button{color:var(--on)}
+#toast{position:fixed;z-index:5;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:min(92%,460px);display:flex;align-items:center;background:#2c2c2c;color:#fff;border-radius:25px;padding:13px 20px;font-size:14.5px;line-height:1.45}
+#toast.high{bottom:92px}#toast.top{bottom:158px}
+/* Three tabs in one capsule */
+#tabs{flex:none;padding:4px 12px 12px}#tabs>div{display:flex;max-width:460px;margin:0 auto;padding:4px;border-radius:32px;background:var(--card)}
+#tabs button{flex:1 1 0;min-width:0;min-height:54px;padding:6px 2px;border-radius:28px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12.5px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--low);text-align:center}
+#tabs svg{width:22px;height:22px}#tabs [aria-selected=true]{background:var(--fill);color:var(--ink);font-weight:700}
+.bar:has(~#tabs:not([hidden])){padding-bottom:6px}
+#info{position:absolute;right:0;top:0;width:48px;height:48px;display:grid;place-items:center;color:var(--low)}#info svg{width:24px;height:24px}
+#toast button{flex:none;min-height:46px;margin:-13px -8px -13px 10px;padding:0 8px;font-weight:700;color:#9dc2ff}
+@media(min-width:760px){
+ #root:has(#motion:not([hidden]))>.in{max-width:920px}#motion{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+}
+</style>
+</head>
+<body>
+<main class="pg" id="root"><div class="in">
+ <div class="top"><h1>갤럭시MOD</h1><p id="link" role="status">연결 상태를 확인하고 있어요</p><button id="info" onclick="go('about')" aria-label="앱 정보와 도움말"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.500v4.500M12 8v.1"/></svg></button></div>
+ <div class="c" id="joinCard" hidden><button class="r ic" onclick="Motion.setup()"><span class="i" style="background:#175ad9"><svg viewBox="0 0 24 24"><path d="M9.500 14.500l5-5M11 7l1.500-1.500a4 4 0 0 1 6 6L17 13M13 17l-1.500 1.500a4 4 0 0 1-6-6L7 11"/></svg></span><span class="tx"><b>이 폰에 연결하기</b><small>처음 한 번만 하면 아래 기능을 모두 쓸 수 있어요</small></span></button></div>
+ <div class="tabbed" id="debug" role="tabpanel" aria-labelledby="tab-debug">
+  <div class="c">
+   <div class="x" id="rowUsb" style="--tone:#175ad9"></div>
+   <div class="x" id="rowWireless" style="--tone:#175ad9"></div>
+   <div class="x"><button class="r ic" id="allOff" onclick="deviceSet('all:off')" disabled><span class="i" style="background:#5c5c5c"><svg viewBox="0 0 24 24"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></svg></span><span class="tx"><b>디버깅 모두 끄기</b></span></button></div>
+   <div class="x" id="addTile"><button class="r ic" onclick="Motion.device('tile')"><span class="i" style="background:#5c5c5c"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="4" y="14" width="7" height="6" rx="2"/><rect x="14" y="4" width="6" height="7" rx="2"/><path d="M17 14v6M14 17h6"/></svg></span><span class="tx"><b>알림창에 USB 버튼 추가</b></span></button></div>
+  </div>
+  <div class="c" id="again" hidden><button class="r ic" onclick="Motion.device('pair')"><span class="i" style="background:#175ad9"><svg viewBox="0 0 24 24"><path d="M9.500 14.500l5-5M11 7l1.500-1.500a4 4 0 0 1 6 6L17 13M13 17l-1.500 1.500a4 4 0 0 1-6-6L7 11"/></svg></span><span class="tx"><b>연결 다시 하기</b><small>스위치가 말을 듣지 않을 때</small></span></button></div>
+ </div>
+ <div class="tabbed" id="motion" role="tabpanel" aria-labelledby="tab-motion" hidden>
+  <div class="pv">
+   <button id="stage" onclick="toggleDemo()" aria-label="미리보기 멈추기"><span id="held" hidden>멈춤</span><span class="ph" id="phone"></span></button>
+   <div class="ctl"><div class="seg" role="group" aria-label="미리보기"><button id="seeBase" aria-pressed="false" onclick="see(true)">기본</button><button id="seeMine" aria-pressed="true" onclick="see(false)"></button></div><button class="txt" id="slow" aria-pressed="false" onclick="toggleSlow()">느리게</button></div>
+  </div>
+  <div>
+   <div class="c" id="styles" role="radiogroup" aria-label="움직임 고르기"></div>
+   <div class="c">
+    <button class="r" id="toFine" onclick="go('fine')"><span class="tx"><b>세부 조절</b><small id="fineText"></small></span></button>
+    <button class="r" id="toTune" onclick="startHome(true)"><span class="tx"><b>홈업으로 더 세밀하게</b><small>앱 열기 6개, 홈 복귀 10개</small></span></button>
+   </div>
+   <div class="c">
+    <button class="r" id="toJoin" onclick="showIntro()"><span class="tx"><b>홈업 연동</b><small id="joinText"></small></span></button>
+    <button class="r" id="toBack" onclick="recover()"><span class="tx"><b>백업 및 복원</b><small id="backText"></small></span></button>
+   </div>
+  </div>
+ </div>
+ <div class="tabbed" id="camera" role="tabpanel" aria-labelledby="tab-camera" hidden>
+  <div id="cameraCard">
+   <div class="c">
+    <div class="x" id="rowShutter" style="--tone:#b02a5b"></div>
+    <div class="x"><button class="r ic" onclick="Motion.device('camera')"><span class="i" style="background:#b02a5b"><svg viewBox="0 0 24 24"><path d="M10 5.500H5.500v13h13V14M14 4.500h5.500V10M19.500 4.500L11.500 12.500"/></svg></span><span class="tx"><b>카메라 열어 확인하기</b></span></button></div>
+    <div class="x" id="rowCamsung" style="--tone:#b02a5b"></div>
+   </div>
+   <p class="note">기종에 따라 소리가 날 수 있으니 카메라를 열어 확인하세요. 앱을 지우기 전에 스위치를 끄면 원래 설정으로 돌아가요.</p>
+  </div>
+  <p class="note" id="noCamera" hidden>카메라 기능은 삼성 갤럭시에서만 쓸 수 있어요.</p>
+ </div>
+</div></main>
+
+<section class="pg" id="fine" hidden aria-label="세부 조절"><div class="in">
+ <div class="sub"><!--BACK--><h1>세부 조절</h1></div>
+ <div class="p3" id="sets" role="group" aria-label="속도 묶음"></div>
+ <div class="c" id="sliders"></div>
+ <p class="note">숫자가 작을수록 빨라져요. 숫자를 누르면 직접 입력할 수 있어요.</p>
+</div></section>
+
+<section class="pg" id="tune" hidden aria-labelledby="tuneTitle"><div class="in">
+ <div class="sub"><!--BACK--><h1 id="tuneTitle"></h1></div>
+ <div class="seg wide" id="kinds" role="group" aria-label="홈업 값 종류"><button onclick="startHome(true)">앱 열기</button><button onclick="startHome(false)">홈 복귀</button></div>
+ <div class="say" id="huState" role="status"></div>
+ <p class="note" id="huGuide" hidden></p>
+ <div class="c" id="quickPanel" hidden></div>
+ <details class="c" id="quickDetails" hidden><summary>바뀌는 값 23개 보기</summary><div id="quickValues"></div></details>
+ <fieldset class="c" id="launchEditor" hidden aria-label="앱 열기 조절"><div class="p3" id="launchPicks"></div><div id="launchLines"></div></fieldset>
+ <div class="c" id="huList" hidden></div>
+ <div class="c" id="extras" hidden>
+  <label class="r" id="addReturn"><input type="checkbox" id="withReturn" onchange="homeButtons()"><span class="tx"><b>홈 복귀 10개도 추천값으로</b><small id="returnHint"></small></span><!--CHECK--></label>
+  <label class="r" id="addScale"><input type="checkbox" id="withScale" onchange="homeButtons()"><span class="tx"><b>속도 3가지도 추천값으로</b><small>창 1.00배, 화면 1.05배, 길이 1.10배</small></span><!--CHECK--></label>
+ </div>
+ <details class="c" id="returnTable" hidden><summary>홈 복귀 값 비교</summary><div id="returnList"></div></details>
+ <div class="c" id="huLinks">
+  <button class="r" id="huBackup" onclick="viewOriginal()"></button>
+  <button class="r" id="qBackup" onclick="Motion.home('backups')"><span class="tx"><b>처음 저장한 값 보기</b></span></button>
+  <button class="r" id="huOpen" onclick="Motion.home('open')"><span class="tx"><b>홈업 열기</b></span></button>
+  <button class="r" id="huAgain" onclick="homeRun('inspect')"><span class="tx"><b>지금 값 다시 읽기</b></span></button>
+ </div>
+ <p class="note" id="huNote"></p>
+</div></section>
+
+<section class="pg" id="join" hidden aria-label="홈업 연동"><div class="in">
+ <div class="sub"><!--BACK--><h1>홈업 연동</h1></div>
+ <p class="note">앱을 열 때와 홈으로 돌아올 때의 움직임까지 바꾸려면 삼성 홈업이 필요해요. 속도 조절, 디버깅, 셔터음 스위치는 홈업 없이도 쓸 수 있어요.</p>
+ <div class="c" id="joinList" aria-live="polite"></div>
+ <button class="txt mid" id="joinLater" onclick="back()">나중에 하기</button>
+</div></section>
+
+<section class="pg" id="back" hidden aria-label="백업 및 복원"><div class="in">
+ <div class="sub"><!--BACK--><h1>백업 및 복원</h1></div>
+ <div class="say" id="rcMessage" role="status"></div>
+ <div id="rcList"></div>
+ <div class="c"><button class="r" id="rcFix"></button><button class="r" id="rcAgain" onclick="recover()"><span class="tx"><b>지금 값 다시 읽기</b></span></button><button class="r" id="rcOffline" onclick="Motion.home('backups')"><span class="tx"><b>손으로 되돌리는 방법</b><small>저장한 숫자와 홈업 메뉴 위치</small></span></button></div>
+ <p class="note">되돌리기에 성공한 항목만 저장한 값이 지워져요. 앱을 지우면 저장한 값도 함께 사라지지만, 바꾼 설정은 폰에 남을 수 있어요.</p>
+</div></section>
+
+<section class="pg" id="about" hidden aria-label="앱 정보와 도움말"><div class="in">
+ <div class="sub"><!--BACK--><h1>앱 정보와 도움말</h1></div>
+ <div class="mark"><!--LOGO--><b>갤럭시MOD</b><small>버전 <!--VERSION--></small><small>Modified By JisuPark</small></div>
+ <div class="c">
+  <button class="r" onclick="read('help')"><span class="tx"><b>사용 방법과 권한</b></span></button>
+  <button class="r" onclick="Motion.home('backups')"><span class="tx"><b>처음 저장한 값 보기</b></span></button>
+ </div>
+ <div class="c">
+  <button class="r" onclick="read('privacy')"><span class="tx"><b>개인정보처리방침</b></span></button>
+  <button class="r" onclick="read('notices')"><span class="tx"><b>오픈소스 고지</b></span></button>
+ </div>
+</div></section>
+
+<section class="pg" id="text" hidden aria-labelledby="textTitle"><div class="in">
+ <div class="sub"><!--BACK--><h1 id="textTitle"></h1></div>
+ <div class="c" id="words"></div>
+</div></section>
+
+<footer class="bar" id="save" hidden><div><button class="pill lite" id="cancel" onclick="cancelChange()">취소</button><button class="pill" id="apply" onclick="applyChange()">적용</button></div></footer>
+<footer class="bar" id="tuneBar" hidden><div><button class="pill lite" id="huRestore" onclick="homeRestore()">처음 값으로</button><button class="pill" id="huApply" onclick="homeSubmit()"></button></div></footer>
+<footer class="bar" id="backBar" hidden><div><button class="pill" id="rcAction" onclick="askRecover()"></button></div></footer>
+
+<nav id="tabs" role="tablist" aria-label="메뉴"><div>
+ <button role="tab" id="tab-debug" aria-controls="debug" onclick="tab('debug')"><svg viewBox="0 0 24 24"><path d="M12 21V4m0 0L9 7.500M12 4l3 3.500M12 17l-5-3v-3M12 14.500l5-2.500V9"/></svg>디버깅</button>
+ <button role="tab" id="tab-motion" aria-controls="motion" onclick="tab('motion')"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9.500-10S17 17 21 17"/></svg>애니메이션</button>
+ <button role="tab" id="tab-camera" aria-controls="camera" onclick="tab('camera')"><svg viewBox="0 0 24 24"><path d="M4 8.500h3L9 6h6l2 2.500h3V18H4z"/><circle cx="12" cy="13" r="3"/></svg>카메라</button>
+</div></nav>
+
+<dialog id="modal" aria-labelledby="title"><form id="form"><h2 id="title"></h2><input type="text" id="value" maxlength="5" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-describedby="message" hidden><p id="message" role="status"></p><div class="two"><button type="button" onclick="$('modal').close()">취소</button><button type="submit" id="ok"></button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="text/plain" id="t-help"><!--HELP--></script>
+<script type="text/plain" id="t-privacy"><!--PRIVACY--></script>
+<script type="text/plain" id="t-notices"><!--NOTICES--></script>
+<script>
+'use strict';
+/*@SCRIPT@*/
+</script>
+</body></html>

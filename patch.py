@@ -26,7 +26,7 @@ edit('AndroidManifest.xml',
         </service>
         <service android:exported="false" android:name="{P}.WirelessReturn" android:permission="android.permission.BIND_JOB_SERVICE"/>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 23'),('0.6.0-beta','1.7'))
+edit('apktool.yml',('versionCode: 12','versionCode: 26'),('0.6.0-beta','1.9.1'))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
@@ -63,103 +63,35 @@ edit(K+'MainActivity$Controls.smali',('.method public info()V',f'''.method publi
 edit(K+'SetupActivity.smali',(esc('모션랩은 선택한 배율과 홈업 설정을 적용하고 복원할 때만 사용해요.'),
   esc('모션랩은 애니메이션 설정과, 직접 누른 디버깅·카메라 셔터음 스위치, 캠성 설치에만 사용해요. 다음에 다시 페어링하지 않도록 연결용 키를 이 폰의 앱 전용 저장공간에 보관해요.')))
 edit(K+'MainActivity.smali',(esc('연결할 때만 무선 디버깅을 사용합니다.'),esc('연결하거나 카메라 셔터음 설정을 바꾸거나 캠성을 설치할 때만 무선 디버깅을 사용합니다.')))
-edit('assets/privacy.txt',
- ('Motion Lab 개인정보처리방침\n','갤럭시MOD 개인정보처리방침\nModified By JisuPark\n'),
- ('히든테크 · 2026년 12월 17일','2026년 12월 24일'),
- ('인스타그램 @hiddentech.kr로 보내 주세요.','GitHub의 aicujisu-alt/galaxy-mod 저장소 Issues에 남겨 주세요.'),
- ('Motion Lab은 선택한 배율과 홈업 설정을 적용하고 복원하는 데 사용합니다.','Motion Lab은 선택한 배율과 홈업 설정을 적용하고 복원할 때, 그리고 사용자가 누른 USB·무선 디버깅 및 카메라 셔터음 스위치를 바꿀 때 사용합니다.'),
- ('알림이나 직접 입력 창으로 받은 페어링 코드와 연결용 임시 키를 앱의 파일이나 로그에 저장하지 않습니다.','페어링 코드는 앱의 파일이나 로그에 저장하지 않습니다. 연결용 키는 다시 페어링하지 않도록 앱 전용 저장공간에 보관하며, 카메라 셔터음 설정을 바꾸거나 캠성을 설치할 때만 사용합니다. 이때 무선 디버깅이 잠시 켜졌다가 원래 상태로 돌아갑니다.'),
- ('앱 데이터 삭제 또는 앱 제거 시 남은 백업과 안내 기록이 삭제됩니다.','처음 바꾸기 전의 셔터음 설정도 함께 보관합니다. 앱 데이터 삭제 또는 앱 제거 시 남은 백업과 안내 기록, 연결용 키가 삭제됩니다.'))
-html,js=(open('device.'+x,encoding='utf-8').read() for x in ('html','js'))
-edit('assets/index.html',
- (' <button id="detailTab" aria-pressed="false" onclick="mode(true)">세부 조절</button>\n',
-  ' <button id="detailTab" aria-pressed="false" onclick="mode(true)">세부 조절</button>\n <button id="deviceTab" aria-pressed="false" onclick="mode(false,true)">기기 설정</button>\n'),
- ('</div></main>\n<footer>',html+'</div></main>\n<footer>'),
- ("function mode(detail){\n if(busy||huBusy||rcBusy)return;\n detailed=detail;",
-  "function mode(detail,tab=false){\n if(busy||huBusy||rcBusy)return;\n detailed=detail;deviceTab=tab;"),
- (" document.querySelector('.modes').classList.toggle('detail',detail);\n $('basicPane').hidden=$('quickFoot').hidden=detail;",
-  " document.querySelector('.modes').classList.toggle('detail',detail);\n document.querySelector('.modes').classList.toggle('device',tab);\n $('devicePane').hidden=!tab;\n $('basicPane').hidden=$('quickFoot').hidden=detail||tab;"),
- (" $('basicTab').setAttribute('aria-pressed',String(!detail));"," $('basicTab').setAttribute('aria-pressed',String(!detail&&!tab));\n $('deviceTab').setAttribute('aria-pressed',String(tab));"),
- (" if(detail)preview(false);else cancelAnimationFrame(frame);\n syncDemo();"," if(detail)preview(false);else cancelAnimationFrame(frame);\n readDevice();\n syncDemo();"),
- ("if(!started||detailed||demoPaused","if(!started||detailed||deviceTab||demoPaused"),
- ("window.setDemoActive=active=>{demoActive=active;syncMotion()};","window.setDemoActive=active=>{demoActive=active;syncMotion();readDevice()};"),
- ("pickStyle(0,false);update();preview(false);\n</script>",js+"pickStyle(0,false);update();preview(false);\n</script>"))
-
 # About dialog signature
 edit(K+'MainActivity.smali',('    iget-object v2, v2, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n',
  '    iget-object v2, v2, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n\n    const-string v2, "\\nModified By JisuPark"\n\n    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\n'))
 
-# Own page: two tabs, flat surfaces, one accent
+# Both pages are written anew. They keep the names that the native side calls: showStep, receive, showHome and so on.
 part=lambda n:open('design/'+n,encoding='utf-8').read()
-page=lambda n:open(f'{R}/assets/{n}.html',encoding='utf-8').read()
-def save(n,t): open(f'{R}/assets/{n}.html','w',encoding='utf-8').write(t)
-def cut(t,a,b,new):
-    assert t.count(a)==1,(a,t.count(a)); i=t.index(a); j=t.index(b,i); return t[:i]+new+t[j:]
-logo=part('logo.svg').strip()
-t=page('index')
-# Drop the original layout rules of the parts that are replaced
-gone=re.compile(r'#styles|#styleInfo|#measurements|#requirements|#previewPair|#speed|#playback|#progress|#tempo|#quickFoot|#basicPane|#detailPane|#controls|\.(previewCard|stylePanel|miniDisplay|devicePair|wall|weather|glyph|cloudIcon|miniLauncher|week|stageLine|progressTrack|speedSelect|modes|phone|app\b|sheet|scene|slot|icon\b|legend|rail\b|motionHero|demo|control|scale|panel|preset|choice|under|hu-start|grid\b|play\b)')
-head,rest=t.split('</style>',1)
-head=re.sub(r'[^{}]+\{[^{}]*\}',lambda m:'' if gone.search(m[0].split('{')[0].split('*/')[-1]) else m[0],head)
-head=re.sub(r'@media[^{}]*\{\s*\}','',head)
-t=head+part('clean.css')+'</style>'+rest
-t=cut(t,'<section id="basicPane"','<section id="devicePane"',part('motion.html'))
-i=t.index('<nav class="modes"'); j=t.index('</nav>\n',i)+7; t=t[:i]+t[j:]
-t=cut(t,'<footer>','<div id="note"',part('footer.html'))
-t,n=re.subn(r'<svg[^>]*viewBox="0 0 40 40"[^>]*>.*?</svg>',logo,t,flags=re.S); assert n==2,n
-t=cut(t,"const icons='<svg","$('controls').innerHTML=",'')
-t=cut(t,"$('controls').innerHTML=",'// Offline profile data','')
-t=cut(t,'const sun=graphic(',"$('previewPair').innerHTML",part('phones.js'))
-t=cut(t,'// Symbols for glide',"const unit=v=>","$('styles').innerHTML=profiles.map((p,i)=>'<button type=\"button\" onclick=\"pickStyle('+i+')\" aria-pressed=\"false\">'+p.title+'</button>').join('');\n")
-# These functions are written anew in motion.js
-for f in ('pickStyle','mode','showReadiness','update','commit','preview'): t=cut(t,f'function {f}(','\n}\n','').replace('\n\n}\n','\n',1)
-for f in ('set','step','choose','reset'): t=re.sub(rf'^function {f}\(.*\n','',t,count=1,flags=re.M)
-save('index',t)
-edit('assets/index.html',
- ("querySelectorAll('.miniDisplay')","querySelectorAll('#previewPair .screen')"),
- ("el.querySelector('.weatherWindow'),el.querySelector('.cloudIcon')","el.querySelector('.appWindow'),el.querySelector('.appIcon'),...el.querySelectorAll('.bars')"),
- ("const [wall,launcher,win,icon]=nodes,","const [wall,launcher,win,icon,light,dark]=nodes,[ix,iy,is]=iconBox,dx=(ix+is/2-180)/3.6,dy=(iy+is/2-390)/7.8,sx=is/360,sy=is/780,"),
- # The window grows out of the gallery icon, and both keep the same round corners on the way
- (re.search(r" win\.style\.transform=.*\n win\.style\.borderRadius=.*\n",page('index'))[0],
-  " const w=sx+(1-sx)*z,h2=sy+(1-sy)*z,round=18+30*unit(z);\n win.style.transform='translate('+dx*(1-x)+'%,'+dy*(1-y)+'%) scale('+w+','+h2+')';\n win.style.borderRadius=round/3.6/w+'% / '+round/7.8/h2+'%';\n"),
- (" icon.style.transform='scale('+(1+unit(z)*.6)+')';\n"," icon.style.transform='translate('+-dx*x/sx+'%,'+-dy*y/sy+'%) scale('+(1+unit(z)*(1/sx-1))+')';\n light.style.opacity=z>.8?0:1;dark.style.opacity=z>.8?1:0;\n"),
- ("renderDevice(devices[1],profiles[styleIndex],0,1)","renderDevice(devices[1],shownProfile(),0,1)"),
- ("const p=profiles[styleIndex],stop=Math.max(p.open[5],demoBase.open[5])+270;\n const end=stop+Math.max(p.close[9],850);","const p=shownProfile(),stop=Math.max(p.open[5],demoBase.open[5])+270;\n const end=stop+Math.max(p.close[9],850*Math.max(1,Math.min(3,draft[1])));"),
- ("   cancelAnimationFrame(frame);\n   if(detailed)preview(false);\n",""),
- # The page opens on the values of the phone, so nothing waits to be applied
- ("((!started&&saved)||(started&&!eq(current,prev)))","(!started||!eq(current,prev))"),
- (" const restored=endProgress($('restore'),!!now&&result==='RESTORED');\n",""),
- ("showVerified($('note'),applied||restored);\n }","showVerified($('note'),applied);\n   if(result==='APPLIED')offerUndo();\n }"),
- ("result==='PARTIAL'?9000:3500","result==='PARTIAL'?9000:result==='APPLIED'?7000:3500"),
- ("세 가지 배율을 적용하고 확인했어요.","적용했어요."),
- (" update();\n const animate=!started&&!reduced();\n preview(detailed&&animate);\n"," if(!dirty)settle();\n update();\n"),
- ("$('note').style.display='block'","$('note').style.display='flex'"),
- ("set(i,Number(raw));preview(true,i)","set(i,Number(raw));preview(true)"),
- ("installState=code;showReadiness();\n","installState=code;update();\n"),
- ("status.className='hu-message pass';\n   next('close','완료');","status.className='hu-message pass';\n   settle();dirty=false;update();\n   next('close','완료');"),
- ("배율만 조절하기","속도만 조절하기",2),
- ('히든테크 추천값','추천값'),
- ("' · 간편 설정'","' · 한 번에 설정'"),
- ("pickStyle(0,false);update();preview(false);\n</script>",part('motion.js')+"pickStyle(0,false);resetDemo();\n</script>"))
-t=page('index'); t,n=re.subn(r" \$\('huCaption'\)\.textContent=\(\{.*?;\n",'',t,flags=re.S); assert n==1; save('index',t)
-t=page('setup')
-t=t.replace('</style>',part('clean.css')+'</style>',1)
-t,n=re.subn(r'<svg class="nicon".*?</svg>',logo.replace('<svg ','<svg class="nicon" ',1),t); assert n==1
-t=t.replace('#reply .nicon rect{stroke:none;fill:var(--btn)}\n','').replace('#reply .nicon path{stroke:white;stroke-width:3}\n','')
-save('setup',t)
+version=re.search(r"versionName: '?([\d.]+)",open(f'{R}/apktool.yml').read())[1]
+notices=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
+assert '</script' not in notices
+def fill(t):
+    for a,b in (('/*@SCRIPT@*/',part('page.js')),('/*@PHONE@*/',part('phones.js')),('<!--HELP-->',part('help.txt')),('<!--PRIVACY-->',part('privacy.txt')),
+     ('<!--NOTICES-->',notices),('<!--VERSION-->',version),('<!--LOGO-->',part('logo.svg').strip()),
+     ('<!--BACK-->','<button class="bk" onclick="back()" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'),
+     ('<!--CHECK-->','<span class="ck"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg></span>')): t=t.replace(a,b)
+    assert '<!--' not in t and '@*/' not in t.replace('/*@THEME@*/','').replace('/*@STYLES@*/','')
+    return t
+for f in ('index.html','setup.html'): open(f'{R}/assets/{f}','w',encoding='utf-8').write(fill(part(f)))
+shutil.copy('design/look.css',f'{R}/assets/theme.css'); shutil.copy('design/privacy.txt',f'{R}/assets/privacy.txt')
 for f in ('notification','icon_back'): shutil.copy(f'design/{f}.xml',f'{R}/res/drawable/{f}.xml')
 shutil.copy('design/icon.xml',f'{R}/res/drawable/mark.xml')
 edit('res/mipmap-anydpi/ic_launcher.xml',('@color/icon_bg','@drawable/icon_back'))
 edit(K+'MainActivity.smali',(esc('히든테크의 갤럭시 애니메이션 조절 도구입니다.'),esc('갤럭시 설정 도구입니다.')),
- (esc('간편 설정의 움직임'),esc('모션 화면의 움직임')))
+ (esc('간편 설정의 움직임'),esc('애니메이션 탭의 움직임')))
 
 # New name everywhere, with the Korean particle that fits it
 def rename(t):
     for a,b in (('으로','로'),('이 ','가 '),('을','를'),('과','와'),('은','는')):
         for n in ('모션랩','Motion Lab'): t=t.replace(n+a,'갤럭시MOD'+b)
     return t.replace('모션랩','갤럭시MOD').replace('Motion Lab','갤럭시MOD').replace('Motion\u00a0Lab','Motion Lab')
-for f in ('assets/index.html','assets/setup.html','assets/privacy.txt'):
-    t=open(f'{R}/{f}',encoding='utf-8').read(); open(f'{R}/{f}','w',encoding='utf-8').write(rename(t))
 for f in ('MainActivity','SetupActivity','SetupSession'):
     t=open(f'{R}/{K}{f}.smali',encoding='utf-8').read()
     def line(m): return esc(rename(re.sub(r'\\u([0-9a-f]{4})',lambda u:chr(int(u[1],16)),m[0])))
@@ -171,3 +103,57 @@ shutil.move(f'{R}/{K}',f'{R}/smali/kr/galaxymod'); os.rmdir(f'{R}/smali/kr/hidde
 for f in os.listdir(f'{R}/smali/kr/galaxymod'):
     p=f'{R}/smali/kr/galaxymod/{f}'; t=open(p,encoding='utf-8').read()
     open(p,'w',encoding='utf-8').write(t.replace(N.replace('.','/'),P.replace('.','/')))
+
+# Native dialogs, notification and messages in the words and colours of the pages
+def say(f,texts):
+    p=f'{R}/smali/kr/galaxymod/{f}.smali'; t=open(p,encoding='utf-8').read(); left=dict(texts)
+    def line(m):
+        s=re.sub(r'\\u([0-9a-f]{4})',lambda u:chr(int(u[1],16)),m[2])
+        if s not in texts: return m[0]
+        left.pop(s,None); return m[1]+esc(texts[s])+'"'
+    t=re.sub(r'(const-string(?:/jumbo)? \w+, ")(.*)"',line,t); assert not left,(f,left)
+    open(p,'w',encoding='utf-8').write(t)
+say('SetupActivity',{'설정 변경에 동의할까요?':'설정을 바꿀 권한을 줄까요?',
+ '무선 디버깅을 통해 시스템 보안 설정 변경 권한을 갤럭시MOD에 부여해요. 이 권한으로 다른 보안 설정도 바꿀 수 있어요.\\n\\n갤럭시MOD는 애니메이션 설정과, 직접 누른 디버깅·카메라 셔터음 스위치, 캠성 설치에만 사용해요. 다음에 다시 페어링하지 않도록 연결용 키를 이 폰의 앱 전용 저장공간에 보관해요.\\n\\n디버깅을 꺼도 권한은 유지돼요. 앱을 삭제하면 권한이 사라져요.':
+ '갤럭시MOD가 무선 디버깅으로 시스템 보안 설정 변경 권한을 받아요. 이 권한이 있으면 다른 보안 설정도 바꿀 수 있어요.\\n\\n갤럭시MOD는 애니메이션, 직접 누른 디버깅과 셔터음 스위치, 캠성 설치에만 써요. 다시 연결하지 않아도 되도록 연결용 키를 이 폰의 앱 전용 공간에 보관해요.\\n\\n디버깅을 꺼도 권한은 남아 있고, 앱을 지우면 사라져요.',
+ '동의하고 계속':'동의','설정에서 ‘개발자 옵션’을 검색해 주세요.':'설정에서 ‘개발자 옵션’을 찾아 주세요.','설정 앱을 직접 열어 주세요.':'설정을 직접 열어 주세요.'})
+say('SetupSession',{'처음 연결':'이 폰에 연결','연결 완료':'연결됐어요','연결 중…':'확인하는 중','입력 시간 종료':'3분이 지났어요','연결을 마쳐 주세요':'마지막 확인만 남았어요','다시 확인해 주세요':'숫자를 다시 확인해 주세요',
+ '6자리 코드 입력':'숫자 6개를 적어 주세요','페어링 코드 열기':'코드를 띄워 주세요','무선 디버깅 켜기':'무선 디버깅을 켜 주세요','무선 디버깅을 끄고 갤럭시MOD로 돌아오세요.':'무선 디버깅을 끄고 갤럭시MOD로 돌아오면 돼요.',
+ '이 폰의 연결 권한을 확인하고 있어요.':'숫자가 맞는지 보고 권한을 확인하고 있어요.','알림을 눌러 갤럭시MOD에서 다시 시작하세요.':'이 알림을 누르면 다시 시작할 수 있어요.',
+ '알림을 눌러 갤럭시MOD에서 연결을 마치세요. 코드는 다시 입력하지 않아도 돼요.':'이 알림을 눌러 연결을 끝내 주세요. 숫자는 다시 적지 않아도 돼요.','이 기기의 페어링 코드 6자리':'코드 창에 뜬 숫자 6개','코드 입력':'숫자 적기'})
+say('SetupFlow',{'연결 기능을 시작할 수 없어요. 앱을 닫았다가 다시 열어 주세요.':'연결 기능이 켜지지 않아요. 앱을 닫았다가 다시 열어 주세요.',
+ '권한이 확인되지 않았어요. 무선 디버깅을 켠 상태에서 연결을 다시 시도하세요.':'아직 권한을 받지 못했어요. 무선 디버깅을 켜 둔 채 다시 시도하세요.',
+ '자동 연결에 실패하면 무선 디버깅 첫 화면의 ‘IP 주소 및 포트’에서 맨 끝 숫자를 직접 입력하세요.':'자동으로 연결되지 않으면 무선 디버깅 첫 화면의 ‘IP 주소 및 포트’에서 맨 끝 숫자를 직접 적어 주세요.',
+ '연결 시간이 지났어요. Wi-Fi와 무선 디버깅을 확인하고 다시 시도하세요.':'응답이 없어요. Wi-Fi와 무선 디버깅이 켜져 있는지 보고 다시 시도하세요.',
+ '코드를 확인하지 못했어요. 설정에서 새 코드를 띄우고 창을 열어 둔 채 다시 입력하세요.':'숫자가 맞지 않아요. 코드 창을 새로 띄우고, 닫지 않은 채 다시 적어 주세요.',
+ '설정에서 페어링 코드 창을 열어 둔 채 다시 시도하세요. 계속 안 되면 분할 화면에서 직접 입력하세요.':'코드 창을 열어 둔 채 다시 시도하세요. 계속 안 되면 화면을 나눠 직접 적어 주세요.',
+ '현재 코드 창에 표시된 숫자 6자리만 입력하세요.':'지금 코드 창에 보이는 숫자 6개만 적어 주세요.','입력 시간이 지났어요. 설정에서 페어링 코드를 다시 열어 주세요.':'시간이 지났어요. 코드 창을 새로 띄워 주세요.',
+ '알림을 사용할 수 없어요. 알림을 허용하거나 분할 화면에서 직접 입력하세요.':'알림이 꺼져 있어요. 알림을 켜거나 화면을 나눠 직접 적어 주세요.',
+ '설정 창을 닫지 마세요. 이 알림을 펼쳐 ‘코드 입력’을 누르고 페어링 코드 6자리를 보내세요.':'코드 창은 그대로 두고, 이 알림의 ‘숫자 적기’에 숫자 6개를 적어 보내세요.',
+ '왼쪽 ‘무선 디버깅’ 이름을 눌러 ‘페어링 코드로 기기 페어링’을 선택하세요. 코드가 뜨면 알림을 펼치세요.':'‘무선 디버깅’ 글자를 누르고 ‘페어링 코드로 기기 페어링’을 고르세요. 숫자가 뜨면 이 알림을 펼치세요.',
+ '오른쪽 스위치를 켜고 왼쪽 ‘무선 디버깅’ 이름을 누르세요. ‘페어링 코드로 기기 페어링’을 선택하세요.':'스위치를 켠 뒤 ‘무선 디버깅’ 글자를 누르고 ‘페어링 코드로 기기 페어링’을 고르세요.'})
+say('ManualInput',{'숫자 6자리를 입력하세요.':'숫자 6개를 모두 적어 주세요.','코드 창에서 포트를 확인하세요.':'코드 창에 있는 포트 숫자를 확인해 주세요.','무선 디버깅 첫 화면의 포트를 확인하세요.':'무선 디버깅 첫 화면의 포트 숫자를 확인해 주세요.',
+ '페어링 코드 6자리':'코드 창의 숫자 6개','자동으로 찾지 못하면 포트 입력':'연결이 안 되면 포트도 적기','무선 디버깅 첫 화면의 ‘IP 주소 및 포트’에서 맨 끝 숫자를 입력하세요.':'무선 디버깅 첫 화면의 ‘IP 주소 및 포트’에서 맨 끝 숫자를 적어 주세요.',
+ '각 주소의 맨 끝 숫자만 입력하세요. 자동으로 찾은 칸은 비워 두세요.':'주소의 맨 끝 숫자만 적어 주세요. 자동으로 찾은 칸은 비워 둬도 돼요.','페어링 포트 자동 감지':'코드 창 포트 (자동으로 찾음)','코드 창의 페어링 포트':'코드 창 포트',
+ '연결 포트 자동 감지':'첫 화면 포트 (자동으로 찾음)','무선 디버깅 첫 화면의 연결 포트':'무선 디버깅 첫 화면 포트','연결 포트 입력':'포트 적기','코드 입력':'숫자 적기','연결하기':'확인'})
+say('MainActivity',{'Good Lock에서 Home Up을 직접 열어 주세요.':'홈업을 열지 못했어요. Good Lock에서 Home Up을 열어 주세요.','갤럭시 스토어에서 Home Up을 검색해 주세요.':'갤럭시 스토어에서 Home Up을 찾아 주세요.'})
+say('BackupText',{'저장된 값 없음\\n':'저장한 값이 없어요\\n','백업 값을 읽을 수 없어요.\\n':'저장한 값을 읽지 못했어요\\n','앱 삭제 시 백업도 지워집니다. 먼저 각 항목을 복원하세요.\\n\\n시스템 배율\\n':'앱을 지우면 이 값도 사라져요. 지우기 전에 먼저 되돌려 주세요.\\n\\n[애니메이션 속도]\\n',
+ '× · 전환 ':'배, 화면 ','× · 애니메이터 ':'배, 길이 ','\\n앱 실행\\n':'\\n[앱 열기]\\n','\\n홈 복귀\\n':'\\n[홈 복귀]\\n',
+ '\\n자동 복원이 안 되면 홈업 → 제스처 설정 → 앱 실행 또는 홈 제스처 애니메이션 튜닝 → 고급 튜닝에서 위 값을 입력하세요. 버전에 따라 메뉴가 다를 수 있어요. 배율은 개발자 옵션에 같은 값이 있을 때 직접 복원할 수 있어요.':
+ '\\n[손으로 되돌리기]\\n홈업의 ‘제스처 설정’에서 앱 실행 또는 홈 제스처 애니메이션 튜닝을 열고, ‘고급 튜닝’에 위 숫자를 그대로 적어 주세요. 버전에 따라 메뉴 이름이 다를 수 있어요. 애니메이션 속도는 개발자 옵션에 같은 값이 있으면 직접 고를 수 있어요.'})
+def smali(f,*pairs): edit(f'smali/kr/galaxymod/{f}.smali',*pairs)
+smali('BaseScreen',('const v2, -0xf7f6f5','const/high16 v2, -0x1000000'),('const v2, -0xd0c0a','const v2, -0xd0d0e'))
+for d,dark in (('values',0),('values-night',1)):
+    edit(f'res/{d}/styles.xml',*((('#08090b','#000000'),) if dark else (('#f2f3f6','#f2f2f2'),)),
+     ('    </style>',f'''        <item name="android:alertDialogTheme">@style/Ask</item>
+    </style>
+    <style name="Ask" parent="@android:style/Theme.Material{'' if dark else '.Light'}.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/ask</item>
+        <item name="android:colorAccent">{'#97bcff' if dark else '#175ad9'}</item>
+    </style>'''))
+    os.makedirs(f'{R}/res/drawable'+('-night' if dark else ''),exist_ok=True)
+    open(f'{R}/res/drawable'+('-night' if dark else '')+'/ask.xml','w').write(f'''<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="14dp" android:insetRight="14dp" android:insetTop="14dp" android:insetBottom="14dp">
+    <shape android:shape="rectangle"><corners android:radius="27dp"/><solid android:color="{'#1b1b1b' if dark else '#ffffff'}"/></shape>
+</inset>
+''')

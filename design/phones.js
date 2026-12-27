@@ -1,4 +1,4 @@
-// Two equal phones: the normal movement and the chosen one. The screens are drawn in 360 x 780 units.
+// The screens of the preview, drawn in 360 x 780 units.
 const iconBox=[108,536,60];
 const shot=(()=>{
  const X=[24,108,192,276],Y1=iconBox[1],Y2=656;
@@ -20,8 +20,6 @@ const shot=(()=>{
  const place=(k,x,y,named=true)=>`<g transform="translate(${x} ${y})">${tile(k)}</g>${named?label(x+30,y+78,APP[k][0]):''}`;
  const svg=body=>`<svg viewBox="0 0 360 780" aria-hidden="true">${body}</svg>`;
  const T=(x,y,s,size,w=500,c='#fff',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${c}" ${extra}>${s}</text>`;
- const status=c=>`<g fill="${c}">${T(26,35,'4:24',15.5,700,c)}<path d="M273 35v-3h2.600v3zM277 35v-5.500h2.600V35zM281 35v-8h2.600v8zM285 35V24.500h2.600V35z"/><path d="M262 35l-7.500-8.500a11 11 0 0 1 15 0z"/><rect x="295" y="24" width="30" height="13" rx="6.500"/></g><text x="310" y="34.300" text-anchor="middle" font-size="10.500" font-weight="700" fill="${c==='#fff'?'#4b5068':'#fff'}">82</text>`;
- const nav=c=>`<g fill="none" stroke="${c}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M82 743v14M89 743v14M96 743v14M275 743l-7.500 7 7.500 7"/><rect x="172" y="742" width="16" height="16" rx="6"/></g>`;
  const dots=[166,180,194].map((x,k)=>`<circle cx="${x}" cy="636" r="${k===1?3.6:2.6}" fill="#fff" opacity="${k===1?1:.55}"/>`).join('');
  function gallery(){
   const P=[['#8ec5f5','#f7d9b0','M0 78l24-22 18 14 22-28 28 36v26H0z','#4c7d6c'],['#ffb27a','#ff6f7d','M0 70h92v34H0z','#5b3a6b'],['#bfe3c5','#5ea678','M0 60c30-14 60 10 92-4v48H0z','#2f7a55'],['#2b3566','#7f6bb3','M0 74l30-34 26 26 14-12 22 22v28H0z','#181f42'],['#ffe3a8','#f7a85b','M0 82c26-18 60-16 92 0v22H0z','#c46a3a'],['#a7dff5','#4aa0df','M0 64h92v40H0z','#e8d6ab'],['#f4c3d5','#d97fa6','M20 104c0-36 52-36 52 0z','#8b3f68'],['#cfd8e6','#8fa1bd','M10 104V44h22v60zM38 104V26h20v78zM64 104V56h18v48z','#54647f'],['#d7f0a9','#7cba4f','M0 84l46-40 46 40v20H0z','#3f7a35'],['#9ad4ea','#f6b8a0','M0 72c20-8 40 8 60 0s22-4 32 0v32H0z','#3d6c9b'],['#f9d08b','#e9786d','M0 80l36-30 56 34v20H0z','#7a3b4b'],['#b4c6ff','#6f7fe0','M0 70c24-20 68-20 92 0v34H0z','#39439a']];
@@ -37,11 +35,5 @@ const shot=(()=>{
  <rect x="190" y="346" width="146" height="64" rx="32" fill="#eeecf6"/><g fill="none" stroke-width="5"><path d="M225 400c-15-10-21-17-21-26a10.500 10.500 0 0 1 21-4 10.500 10.500 0 0 1 21 4c0 9-6 16-21 26z" stroke="#37c98b"/><path d="M225 392c-9-6-13-11-13-17a6 6 0 0 1 13-1 6 6 0 0 1 13 1c0 6-4 11-13 17z" stroke="#7a86f5" stroke-width="4"/></g><g><circle cx="264" cy="361" r="5.500" fill="#26b36c"/><circle cx="264" cy="378" r="5.500" fill="#3c8bf5"/><circle cx="264" cy="395" r="5.500" fill="#e045b0"/></g>${T(275,366,'7,586',13,600,'#2a2c3a')}${T(275,383,'74',13,600,'#2a2c3a')}${T(275,400,'251',13,600,'#2a2c3a')}
  <rect x="24" y="446" width="312" height="46" rx="23" fill="#eeecf6"/><g fill="none" stroke="#3d4358" stroke-width="2.600" stroke-linecap="round"><circle cx="50" cy="467.500" r="6.500"/><path d="M55 472.500l5 5"/><path d="M278 468a6 6 0 0 0 12 0M284 474v4"/><rect x="281" y="459" width="6" height="11" rx="3" fill="#3d4358" stroke="none"/><rect x="307" y="460" width="17" height="17" rx="5.500" /><circle cx="315.500" cy="468.500" r="2.500"/></g>${T(72,474,'검색',14.5,400,'#6d7186')}
  ${['store','gallery','music','folder'].map((k,i)=>i===1?label(X[i]+30,Y1+78,'갤러리'):place(k,X[i],Y1)).join('')}${dots}${['phone','chat','web','camera'].map((k,i)=>place(k,X[i],Y2,false)).join('')}<rect x="146" y="650" width="28" height="19" rx="9.500" fill="#e8472f"/>${T(160,664,'3',12.5,700,'#fff','text-anchor="middle"')}`;
- return {wall:svg(wall),home:svg('<defs>'+defs+'</defs>'+home),app:svg(gallery()),icon:`<svg viewBox="0 0 60 60">${tile('gallery')}</svg>`,light:svg(status('#fff')+nav('#fff')),dark:svg(status('#1c1f28')+nav('#50545f'))};
+ return {wall:svg(wall),home:svg('<defs>'+defs+'</defs>'+home),app:svg(gallery()),icon:`<svg viewBox="0 0 60 60">${tile('gallery')}</svg>`};
 })();
-function miniPhone(i){
- const [x,y,s]=iconBox;
- return '<span class="mini'+(i?' chosen':'')+'"><span class="body"><span class="screen"><span class="wall">'+shot.wall+'</span><span class="miniLauncher">'+shot.home+
- '</span><span class="appWindow">'+shot.app+'</span><span class="appIcon" style="left:'+x/3.6+'%;top:'+y/7.8+'%;width:'+s/3.6+'%">'+shot.icon+
- '</span><span class="bars">'+shot.light+'</span><span class="bars dark">'+shot.dark+'</span><span class="lens"></span></span></span><span id="compare'+i+'">'+(i?'선택':'기본')+'</span></span>';
-}
