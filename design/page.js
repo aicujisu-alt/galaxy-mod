@@ -12,11 +12,11 @@ const unit=v=>Math.max(0,Math.min(v,1));
 
 // ---- Values. The three styles come from the same native constants that are written.
 const speeds=['창 애니메이션','화면 전환','애니메이터 길이'];
-const sets=[['추천',[1,1.05,1.1]],['기본',[1,1,1]],['빠르게',[.5,.5,.5]]];
+const sets=[['추천',[1,.95,1]],['기본',[1,1,1]],['빠르게',[.5,.5,.5]]];
 const profiles=(/*@STYLES@*/[]).map(([title,open,close,scales])=>({title,open:list(open),close:list(close),scales:list(scales,',')}));
-const about=['앱이 빠르게 열리고 배경은 천천히 멈춰요','기본 속도 그대로, 홈 복귀만 다듬어요','열 때도 돌아올 때도 짧게 끝나요'];
+const about=['앱이 빠르게 열리고 배경은 천천히 멈춰요','조금 여유 있게 열리고 가볍게 돌아와요','열 때도 돌아올 때도 짧게 끝나요'];
 // Without Home Up only the three speeds change.
-const aboutSpeed=['화면 전환과 효과가 조금 길어져요','폰의 기본 속도예요','모든 동작이 조금 짧아져요'];
+const aboutSpeed=['화면 전환이 조금 짧아져요','폰의 기본 속도예요','모든 동작이 조금 짧아져요'];
 const plain={open:[650,250,.02,.15,800,800,.2,.94,.05,1],close:[.8,.8,155,200,1,.75,300,.5,1.2,350]};
 let current=null,saved=null,draft=sets[0][1].slice(),ready=false,install='';
 let busy=false,huBusy=false,rcBusy=false,started=false,dirty=false;
@@ -351,7 +351,7 @@ window.homeAvailability=(code,firstRun)=>{
 const openNames=['창 위치 시간','창 투명도 시간','아이콘 투명도 시작','아이콘 투명도 끝','배경 화면 시간','홈 화면 시간'];
 const openFields=openNames.concat(['창 위치 곡선 X1','창 위치 곡선 Y1','창 위치 곡선 X2','창 위치 곡선 Y2']);
 const closeFields=['움직임 감쇠 X','움직임 감쇠 Y','움직임 강성 X','움직임 강성 Y','마찰','아이콘 크기 감쇠','아이콘 크기 강성','아이콘 추적 위치','배경 화면 스케일','배경 화면 시간'];
-const closeGoal=[1,.9,402,175,.1,1,274,.89,1.35,1200],scaleGoal='1,1.05,1.1';
+const closeGoal=[1,1,350,350,.1,1,350,1,1.35,700],scaleGoal='1,0.95,1';
 const openSets=profiles.map(p=>p.open.slice(0,6)),fade=i=>i===2||i===3;
 const openNum=(v,i)=>i>=6?String(v):fade(i)?v.toFixed(2):sec(v),closeNum=(v,i)=>i===9?sec(v):[2,3,6].includes(i)?String(v):String(Number(v.toFixed(4)));
 let opening=false,quick=false,quickNext='',huNow=null,huOld=null,huScale='',huCode='',looking=false;
@@ -516,7 +516,7 @@ function homeSubmit(){
  if(!opening){homeRun(verb);return}
  const command=verb+':'+openDraft.join(';');
  ask('이 값으로 바꿀까요?',openNames.map((n,i)=>n+'  '+openNum(huNow[i],i)+' → '+openNum(openDraft[i],i)).join('\n')+
-  (askedReturn?'\n\n홈 복귀 10개도 추천값으로 바꿔요.':'')+(askedScale?'\n\n속도는 1.00배, 1.05배, 1.10배로 바꿔요.':'')+
+  (askedReturn?'\n\n홈 복귀 10개도 추천값으로 바꿔요.':'')+(askedScale?'\n\n속도는 1.00배, 0.95배, 1.00배로 바꿔요.':'')+
   '\n\n처음 바꾸기 전의 값은 저장해 둬요.','적용',()=>homeRun(command));
 }
 function homeRestore(){

@@ -26,7 +26,7 @@ edit('AndroidManifest.xml',
         </service>
         <service android:exported="false" android:name="{P}.WirelessReturn" android:permission="android.permission.BIND_JOB_SERVICE"/>'''))
 edit('AndroidManifest.xml',('        <package android:name="com.samsung.android.goodlock"/>\n','        <package android:name="com.samsung.android.goodlock"/>\n        <package android:name="android.com.ericswpark.camsung"/>\n'))
-edit('apktool.yml',('versionCode: 12','versionCode: 27'),('0.6.0-beta','1.9.2'))
+edit('apktool.yml',('versionCode: 12','versionCode: 28'),('0.6.0-beta',"'1.10'"))
 # Bundled unchanged, so it keeps the signature of its author
 shutil.copy('camsung.apk',f'{R}/assets/camsung.apk')
 n=open(f'{R}/assets/notices.txt',encoding='utf-8').read()
@@ -142,6 +142,17 @@ say('BackupText',{'저장된 값 없음\\n':'저장한 값이 없어요\\n','백
  '\\n자동 복원이 안 되면 홈업 → 제스처 설정 → 앱 실행 또는 홈 제스처 애니메이션 튜닝 → 고급 튜닝에서 위 값을 입력하세요. 버전에 따라 메뉴가 다를 수 있어요. 배율은 개발자 옵션에 같은 값이 있을 때 직접 복원할 수 있어요.':
  '\\n[손으로 되돌리기]\\n홈업의 ‘제스처 설정’에서 앱 실행 또는 홈 제스처 애니메이션 튜닝을 열고, ‘고급 튜닝’에 위 숫자를 그대로 적어 주세요. 버전에 따라 메뉴 이름이 다를 수 있어요. 애니메이션 속도는 개발자 옵션에 같은 값이 있으면 직접 고를 수 있어요.'})
 def smali(f,*pairs): edit(f'smali/kr/galaxymod/{f}.smali',*pairs)
+# Values of the three styles. The first one is also the recommended value, which page.js repeats in sets, closeGoal and scaleGoal.
+soft=('"1.0;0.9;402.0;175.0;0.1;1.0;274.0;0.89;1.35;1200"','"1.0;1.0;350.0;350.0;0.1;1.0;350.0;1.0;1.35;700"'),('"1,1.05,1.1"','"1,0.95,1"')
+smali('MotionProfile',*soft,
+ ('"440;280;0.02;0.18;880;880;0.22;0.76;0.18;1"','"440;280;0.02;0.18;700;700;0.32;0.94;0.14;1"'),
+ ('"650;250;0.02;0.15;800;800;0.2;0.86;0.14;1"','"540;250;0.02;0.15;640;640;0.32;0.94;0.14;1"'),
+ ('"1;0.92;420;200;0.1;1;300;0.89;1.3;950"','"1;1;380;380;0.1;1;380;1;1.3;550"'),
+ ('"480;180;0.02;0.11;590;590;0.16;0.9;0.12;1"','"360;180;0.02;0.11;470;470;0.32;0.94;0.14;1"'),
+ ('"1;0.96;490;250;0.1;1;360;0.89;1.25;700"','"1;1;460;460;0.1;1;460;1;1.25;410"'),
+ ('"0.9,0.95,1"','"0.9,0.85,1"'))
+smali('TuningBatch',*soft)
+smali('HomeTuning',*((a,b,2) for a,b in soft))
 smali('BaseScreen',('const v2, -0xf7f6f5','const/high16 v2, -0x1000000'),('const v2, -0xd0c0a','const v2, -0xd0d0e'))
 for d,dark in (('values',0),('values-night',1)):
     edit(f'res/{d}/styles.xml',*((('#08090b','#000000'),) if dark else (('#f2f3f6','#f2f2f2'),)),
